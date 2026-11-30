@@ -1,0 +1,57 @@
+name: DeltaTrend videos test (data + channel survey)
+
+# Research only, paper only (research/deltatrend). Two things the sandbox cannot reach:
+#  1. the channel's upload list + English captions (yt-dlp, no video download)
+#  2. Dukascopy 1-minute Nasdaq-100 / S&P 500 CFD candles (near-24h, stand-in for NQ / ES futures)
+# Everything goes to the deltatrend-data release. No keys, no trading.
+
+on:
+  pull_request:
+    paths: ["research/deltatrend/fetch_dukascopy.py", "research/deltatrend/survey_channel.sh", ".github/workflows/deltatrend.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deltatrend-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install "yt-dlp==2025.10.22"
+      - run: bash research/deltatrend/survey_channel.sh
+      - name: Upload
+        run: |
+          cd /tmp/survey && tar czf /tmp/survey.tar.gz .
+          gh release view deltatrend-data --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create deltatrend-data --repo "$GITHUB_REPOSITORY" --title "DeltaTrend test data" \
+              --notes "Channel survey + Dukascopy 1-min CFD candles from .github/workflows/deltatrend.yml (research only)." --prerelease
+          for i in 1 2 3 4; do gh release upload deltatrend-data /tmp/survey.tar.gz --repo "$GITHUB_REPOSITORY" --clobber && break; sleep $((i*20)); done
+
+  candles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    needs: survey   # survey creates the release
+    strategy:
+      fail-fast: false
+      matrix:
+        sym: [USATECHIDXUSD]   # NQ stand-in; the 8AM ORB gist is an NQ strategy
+        year: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+        half: [1, 2]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: mkdir -p /tmp/c && python research/deltatrend/fetch_dukascopy.py ${{ matrix.sym }} ${{ matrix.year }} /tmp/c ${{ matrix.half }}
+      - name: Upload
+        run: |
+          for i in 1 2 3 4; do gh release upload deltatrend-data /tmp/c/* --repo "$GITHUB_REPOSITORY" --clobber && break; sleep $((i*20)); done
