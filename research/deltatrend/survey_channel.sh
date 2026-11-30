@@ -11,7 +11,7 @@ import json, glob
 rows = []
 for f in sorted(glob.glob("list_*.json")):
     try:
-        d = json.load(open(f))
+        d = json.load(open(f)) or {}
     except Exception:
         continue
     for e in d.get("entries") or []:
@@ -21,10 +21,10 @@ with open("videos.tsv", "w") as out:
     for r in rows:
         out.write("\t".join("" if x is None else str(x) for x in r) + "\n")
 with open("ids_videos.txt", "w") as out:
-    out.write("\n".join(r[1] for r in rows if r[0] in ("videos", "streams")) + "\n")
+    out.write("\n".join(r[1] for r in rows if r[1]) + "\n")
 print(len(rows), "entries")
 PY
-# full metadata (description, upload date) + captions for long-form videos
+# full metadata (description, upload date) + captions for every upload (long-form and shorts)
 while read -r id; do
   [ -z "$id" ] && continue
   yt-dlp --skip-download --write-info-json --write-auto-subs --write-subs --sub-langs "en.*,en" --sub-format vtt \
