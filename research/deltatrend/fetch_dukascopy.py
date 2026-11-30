@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 import urllib.request
 
 SYM, YEAR, OUT = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+HALF = int(sys.argv[4]) if len(sys.argv) > 4 else 0   # 0 = whole year, 1 = Jan-Jun, 2 = Jul-Dec
 URL = "https://datafeed.dukascopy.com/datafeed/{s}/{y}/{m:02d}/{d:02d}/BID_candles_min_1.bi5"
 
 
@@ -41,10 +42,11 @@ def day(date):
     return date, rows
 
 
-start = dt.date(YEAR, 1, 1)
-end = min(dt.date(YEAR, 12, 31), dt.date.today() - dt.timedelta(days=1))
+start = dt.date(YEAR, 7, 1) if HALF == 2 else dt.date(YEAR, 1, 1)
+end = min(dt.date(YEAR, 6, 30) if HALF == 1 else dt.date(YEAR, 12, 31), dt.date.today() - dt.timedelta(days=1))
+TAG = f"{YEAR}" + (f"h{HALF}" if HALF else "")
 days = [start + dt.timedelta(n) for n in range((end - start).days + 1)]
-with ThreadPoolExecutor(4) as ex:
+with ThreadPoolExecutor(8) as ex:
     res = dict(ex.map(day, days))
 for _ in range(3):   # second and third pass over days the datafeed refused (it throttles)
     retry = [d for d, r in res.items() if r is None]
@@ -61,8 +63,9 @@ n = 0
 for d, rows in res:
     for r in rows or []:
         buf.write(",".join(map(str, r)) + "\n"); n += 1
-with gzip.open(f"{OUT}/{SYM}_{YEAR}.csv.gz", "wt") as f:
+with gzip.open(f"{OUT}/{SYM}_{TAG}.csv.gz", "wt") as f:
     f.write(buf.getvalue())
-print(SYM, YEAR, "rows", n, "failed days", len(failed), failed[:10])
-with open(f"{OUT}/{SYM}_{YEAR}.failed.txt", "w") as f:
-    f.write("\n".join(map(str, failed)))
+print(SYM, TAG, "rows", n, "failed days", len(failed), failed[:10])
+if failed:
+    with open(f"{OUT}/{SYM}_{TAG}.failed.txt", "w") as f:
+        f.write("\n".join(map(str, failed)) + "\n")
