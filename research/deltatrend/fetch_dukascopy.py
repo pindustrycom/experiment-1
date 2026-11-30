@@ -16,7 +16,7 @@ URL = "https://datafeed.dukascopy.com/datafeed/{s}/{y}/{m:02d}/{d:02d}/BID_candl
 
 def day(date):
     url = URL.format(s=SYM, y=date.year, m=date.month - 1, d=date.day)  # month is 0-based
-    for i in range(5):
+    for i in range(8):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "research"}), timeout=30) as r:
                 raw = r.read()
@@ -24,9 +24,9 @@ def day(date):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return date, []
-            time.sleep(2 * (i + 1))
+            time.sleep(min(60, 3 * 2 ** i))
         except Exception:
-            time.sleep(2 * (i + 1))
+            time.sleep(min(60, 3 * 2 ** i))
     else:
         return date, None
     if not raw:
@@ -44,8 +44,16 @@ def day(date):
 start = dt.date(YEAR, 1, 1)
 end = min(dt.date(YEAR, 12, 31), dt.date.today() - dt.timedelta(days=1))
 days = [start + dt.timedelta(n) for n in range((end - start).days + 1)]
-with ThreadPoolExecutor(8) as ex:
-    res = sorted(ex.map(day, days))
+with ThreadPoolExecutor(4) as ex:
+    res = dict(ex.map(day, days))
+for _ in range(3):   # second and third pass over days the datafeed refused (it throttles)
+    retry = [d for d, r in res.items() if r is None]
+    if not retry:
+        break
+    time.sleep(30)
+    for d in retry:
+        res[d] = day(d)[1]
+res = sorted(res.items())
 failed = [d for d, r in res if r is None]
 buf = io.StringIO()
 buf.write("utc,open,high,low,close,ticks\n")
@@ -56,5 +64,5 @@ for d, rows in res:
 with gzip.open(f"{OUT}/{SYM}_{YEAR}.csv.gz", "wt") as f:
     f.write(buf.getvalue())
 print(SYM, YEAR, "rows", n, "failed days", len(failed), failed[:10])
-if len(failed) > 5:
-    sys.exit(1)
+with open(f"{OUT}/{SYM}_{YEAR}.failed.txt", "w") as f:
+    f.write("\n".join(map(str, failed)))

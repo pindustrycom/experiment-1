@@ -38,14 +38,13 @@ jobs:
 
   candles:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     needs: survey   # survey creates the release
     strategy:
       fail-fast: false
-      max-parallel: 6
       matrix:
-        sym: [USATECHIDXUSD, USA500IDXUSD]
-        year: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+        sym: [USATECHIDXUSD]   # NQ stand-in; the 8AM ORB gist is an NQ strategy
+        year: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -54,4 +53,4 @@ jobs:
       - run: mkdir -p /tmp/c && python research/deltatrend/fetch_dukascopy.py ${{ matrix.sym }} ${{ matrix.year }} /tmp/c
       - name: Upload
         run: |
-          for i in 1 2 3 4; do gh release upload deltatrend-data /tmp/c/*.csv.gz --repo "$GITHUB_REPOSITORY" --clobber && break; sleep $((i*20)); done
+          for i in 1 2 3 4; do gh release upload deltatrend-data /tmp/c/* --repo "$GITHUB_REPOSITORY" --clobber && break; sleep $((i*20)); done
