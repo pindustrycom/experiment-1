@@ -1,0 +1,4 @@
+variant,period,days,total_usd,cagr_simple,sharpe,maxdd_pct,t
+buy & hold Nasdaq-100 1x,all,2301,83568,18.3,0.78,-21.8,2.36
+buy & hold Nasdaq-100 1x,2018-2023,1548,56600,18.43,0.76,-21.8,1.88
+buy & hold Nasdaq-100 1x,2024-2026,753,26968,18.05,0.84,-19.4,1.45
