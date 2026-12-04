@@ -1,0 +1,116 @@
+{
+ "QQQ": {
+  "days": 1961,
+  "start": "2019-01-02",
+  "end": "2026-10-23",
+  "hold_ann_pct": 20.89,
+  "hold_sharpe": 0.91
+ },
+ "QQQ_vanna_dip_diff": {
+  "crush_dip_bp": -48.0,
+  "other_dip_bp": 0.7,
+  "n_crush": 30,
+  "welch_t": -1.77
+ },
+ "QQQ_gamma": {
+  "K1": {
+   "opex_close_dist": 0.248,
+   "other_fri_close_dist": 0.253,
+   "uniform": 0.25,
+   "t_level": -0.27,
+   "p_level": 0.7856097760593664,
+   "opex_dist_change_15_to_close": -0.029,
+   "other_fri_dist_change": 0.005,
+   "t_change": -1.53,
+   "p_change": 0.12874582628272552,
+   "near_at_1500_still_near_opex": 0.227,
+   "near_at_1500_still_near_other": 0.301,
+   "n_opex": 94,
+   "n_other_fri": 300
+  },
+  "K5": {
+   "opex_close_dist": 0.238,
+   "other_fri_close_dist": 0.246,
+   "uniform": 0.25,
+   "t_level": -0.45,
+   "p_level": 0.6546197155885752,
+   "opex_dist_change_15_to_close": -0.027,
+   "other_fri_dist_change": 0.009,
+   "t_change": -2.11,
+   "p_change": 0.03603778574693129,
+   "near_at_1500_still_near_opex": 0.652,
+   "near_at_1500_still_near_other": 0.475,
+   "n_opex": 94,
+   "n_other_fri": 300
+  },
+  "last_hour_abs_move_bp": {
+   "opex": 26.7,
+   "other_fri": 28.6,
+   "t": -0.43,
+   "p": 0.6675614813952602
+  },
+  "week_after_opex_abs_daily_move_bp": {
+   "after": 104.8,
+   "other": 106.3,
+   "t": -0.29,
+   "p": 0.7732521605398891
+  }
+ },
+ "SPY": {
+  "days": 1962,
+  "start": "2019-01-02",
+  "end": "2026-10-26",
+  "hold_ann_pct": 14.94,
+  "hold_sharpe": 0.82
+ },
+ "SPY_vanna_dip_diff": {
+  "crush_dip_bp": -36.9,
+  "other_dip_bp": 1.9,
+  "n_crush": 34,
+  "welch_t": -2.01
+ },
+ "SPY_gamma": {
+  "K1": {
+   "opex_close_dist": 0.256,
+   "other_fri_close_dist": 0.25,
+   "uniform": 0.25,
+   "t_level": 0.33,
+   "p_level": 0.7390758353274842,
+   "opex_dist_change_15_to_close": -0.014,
+   "other_fri_dist_change": 0.002,
+   "t_change": -0.62,
+   "p_change": 0.5353381493209035,
+   "near_at_1500_still_near_opex": 0.16,
+   "near_at_1500_still_near_other": 0.239,
+   "n_opex": 94,
+   "n_other_fri": 300
+  },
+  "K5": {
+   "opex_close_dist": 0.229,
+   "other_fri_close_dist": 0.258,
+   "uniform": 0.25,
+   "t_level": -1.8,
+   "p_level": 0.0741447901630306,
+   "opex_dist_change_15_to_close": -0.031,
+   "other_fri_dist_change": -0.002,
+   "t_change": -1.55,
+   "p_change": 0.12253571652955808,
+   "near_at_1500_still_near_opex": 0.567,
+   "near_at_1500_still_near_other": 0.524,
+   "n_opex": 94,
+   "n_other_fri": 300
+  },
+  "last_hour_abs_move_bp": {
+   "opex": 22.2,
+   "other_fri": 24.8,
+   "t": -0.72,
+   "p": 0.4746475627672136
+  },
+  "week_after_opex_abs_daily_move_bp": {
+   "after": 79.5,
+   "other": 79.6,
+   "t": -0.03,
+   "p": 0.9779535564945148
+  }
+ }
+}
