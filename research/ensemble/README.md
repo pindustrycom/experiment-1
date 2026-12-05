@@ -65,3 +65,22 @@ Caveats: pot histories are replays (13F/Pelosi copies and Exp2 are flattered); 2
 SPY data ends 2026-10-26.
 
 Run: `python timing.py <papers-data>/prices out/` then `python pots.py research/audit_2026_11/inputs/returns_pit.csv out/spy_timed_daily.csv out/`.
+
+## 4. Every combination, ranked (`combos.py`, results/combos_ranked.csv)
+
+Joaquin, 2026-12-04: "try all the permutations and combinations of all the strategies on the pots and data we have, and rank them."
+10 return streams (9 pots + timed SPY) -> all 1023 subsets x {equal, inverse vol, min variance} = **3,049 portfolios**,
+weekly walk-forward weights from the past 252 days, 2 bp per unit moved, 2020-01 to 2026-10. Ranked by Sharpe, with
+Holm over all 3,049 and the deflated Sharpe ratio (Bailey & Lopez de Prado), which raises the bar to Sharpe ~1.20 for this many tries.
+
+| | Count |
+|---|---|
+| Pass Holm | 245, **all contain Exp2** (synthetic, untradeable) |
+| Deflated Sharpe > 95% | 119, **all contain Exp2** |
+| Without Exp2: pass either | **0 of 1,515** |
+
+- Top of the table: min variance over Exp2 + one or two others (Sharpe 2.16, +17.7%/yr, worst drop -13%). Exp2 alone is rank 9; everything above it is the same book with a sliver of another pot.
+- Best without Exp2: trend + best ideas + Pelosi + Exp7, equal weight, +17.3%/yr, Sharpe 1.25, worst drop -17%, alpha t 2.8, Holm 1.0, deflated-Sharpe probability 0.55 (a coin flip).
+- **The ranking does not persist.** Without Exp2, the rank correlation between 2020-22 and 2023-26 is 0.04. The 50 best combinations in 2020-22 averaged Sharpe 0.94 in 2023-26, below the average combination (1.22) and the same as the 50 worst (0.94). Picking the top of this table is picking past luck.
+- 66% of non-Exp2 combinations beat SPY's Sharpe (diversification lowers volatility), but only 27% beat its return.
+- Equal weight has the highest median Sharpe (0.95) without Exp2; min variance the lowest (0.77).

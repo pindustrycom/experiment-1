@@ -1,0 +1,12 @@
+{
+ "portfolios": 3049,
+ "sharpe_threshold_deflated": 1.2014143559029626,
+ "pass_holm": 245,
+ "pass_holm_no_exp2": 0,
+ "pass_dsr95": 119,
+ "pass_dsr95_no_exp2": 0,
+ "rank_corr_2020_22_vs_2023_26": 0.5331727311176698,
+ "top100_early_mean_sharpe_late": 2.2980596494921364,
+ "all_mean_sharpe_late": 1.5384468336059316,
+ "spy_sharpe_late": 1.3992034538896583
+}
