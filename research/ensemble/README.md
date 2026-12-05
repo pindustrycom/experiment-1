@@ -57,7 +57,7 @@ without Exp2 1.00 vs 1.04): the timing layer has no signal to add.
 
 ## Verdict
 Combining many models that each have no edge gives a smoother book, not an edge. Diversifying across pots is real
-(equal weight cuts SPY's worst drop from -34% to -25% at about the same return), but the "big model" adds nothing on top
+(equal weight without Exp2 cuts SPY's worst drop from -34% to -27% at about the same return), but the "big model" adds nothing on top
 of simple averaging, and its forecasts are coin flips (AUC 0.47-0.52). Same answer as the up/down odds ML combo (AUC 0.501)
 and the October allocator walk-forward (lost to SPY in 2026).
 
