@@ -1,0 +1,38 @@
+name: merger arbitrage data
+
+# Research only, paper only (research/merger_arb): EDGAR merger filings 2009-2026, SEC's ticker file, Yahoo prices of
+# real merger arbitrage funds/ETFs, SPY, the T-bill rate and acquirers. Saved to the "merger-arb-data" release.
+# The analysis itself runs offline from that release. Nothing is traded or deployed.
+
+on:
+  pull_request:
+    paths: ["research/merger_arb/fetch.py", ".github/workflows/merger-arb.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # the data release
+
+concurrency:
+  group: merger-arb-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy requests yfinance
+      - run: python research/merger_arb/fetch.py /tmp/out
+      - name: Save to release
+        run: |
+          cd /tmp/out && ls -la
+          tar czf /tmp/merger-arb-data.tar.gz .
+          gh release view merger-arb-data -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create merger-arb-data -R "$GITHUB_REPOSITORY" --title "Merger arbitrage study (research data)" --notes "EDGAR merger filings, fund/ETF prices and acquirer prices for research/merger_arb. Paper research only."
+          gh release upload merger-arb-data -R "$GITHUB_REPOSITORY" /tmp/merger-arb-data.tar.gz --clobber
