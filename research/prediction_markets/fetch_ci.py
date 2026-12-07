@@ -3,8 +3,8 @@
 Paper research only. Pulls public, keyless data:
   1. FRED daily series (VIX, VXN, S&P 500, Nasdaq-100, fed funds effective rate, 10y yield, FX, WTI).
   2. CBOT 30-day fed funds futures contract closes from Yahoo (one contract per month, 2021-2026), best effort.
-  3. Polymarket finance/economics markets (Fed decisions, CPI, jobs, S&P/Nasdaq) from the public gamma API,
-     with hourly YES price history from the public CLOB API.
+  3. (kept for reference, not used) Polymarket's gamma API answered 406 to the GitHub runner on 2026-12-07, so the
+     study uses the public on-chain archive instead (poly_extract.py).
 Writes everything under out/ for the prediction-markets-data release.
 """
 import io, json, os, sys, time

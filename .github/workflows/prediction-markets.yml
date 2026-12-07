@@ -1,8 +1,7 @@
 name: Prediction markets data (research)
 
 # Research only, paper only (research/prediction_markets). Fetches public, keyless benchmark data the research
-# sandbox cannot reach: FRED daily series, CBOT fed funds futures closes (Yahoo), and Polymarket finance/economics
-# markets with hourly price history. Results go to the prediction-markets-data release. Nothing is traded.
+# sandbox cannot reach: FRED daily series and CBOT fed funds futures closes (Yahoo). Results go to the prediction-markets-data release. Nothing is traded.
 
 on:
   pull_request:
@@ -23,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [fred, zq, poly]
+        part: [fred, zq]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

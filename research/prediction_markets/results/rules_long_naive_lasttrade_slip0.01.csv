@@ -1,0 +1,286 @@
+group,horizon,rule,period,markets,days,ret_per_usd,mean_daily,t,p,holm
+crypto,15m,fade YES longshots p<=0.05,in,1964,158,-0.0116,-0.0068,-1.41,0.15852943823541832,1.0
+crypto,15m,fade YES longshots p<=0.05,oos,27784,393,0.0038,0.0015,1.25,0.2115108065341471,1.0
+crypto,15m,fade NO longshots (buy YES) p>=0.95,in,907,149,-0.0106,-0.0254,-1.92,0.0553183639779089,1.0
+crypto,15m,fade NO longshots (buy YES) p>=0.95,oos,16186,393,0.0006,-0.0002,-0.16,0.8689994962267125,1.0
+crypto,15m,fade YES longshots p<=0.10,in,2571,186,-0.0052,0.0112,1.89,0.05942057478708529,1.0
+crypto,15m,fade YES longshots p<=0.10,oos,41941,393,0.0105,0.0089,6.3,2.900417683804335e-10,3.886559696297809e-08
+crypto,15m,fade NO longshots (buy YES) p>=0.90,in,1269,175,-0.0015,-0.0062,-0.58,0.5638619612305877,1.0
+crypto,15m,fade NO longshots (buy YES) p>=0.90,oos,22438,393,0.0043,0.0037,2.23,0.025655415263443837,1.0
+crypto,15m,fade YES longshots p<=0.20,in,3405,201,0.0089,0.0327,4.54,5.572334721426486e-06,0.0007466928526711492
+crypto,15m,fade YES longshots p<=0.20,oos,57272,393,0.0185,0.0166,9.91,0.0,0.0
+crypto,15m,fade NO longshots (buy YES) p>=0.80,in,1737,203,0.0049,0.0132,1.12,0.2623614751162284,1.0
+crypto,15m,fade NO longshots (buy YES) p>=0.80,oos,28622,393,0.0066,0.0049,2.38,0.017115524271308802,1.0
+crypto,15m,buy NO on every contract,in,5527,212,0.0126,-0.0105,-0.56,0.5756159547901347,1.0
+crypto,15m,buy NO on every contract,oos,98701,393,0.001,0.0004,0.17,0.8663078539376456,1.0
+crypto,15m,buy YES on every contract,in,5527,212,-0.1094,-0.0875,-6.05,1.414487860174063e-09,1.980283004243688e-07
+crypto,15m,buy YES on every contract,oos,98701,393,-0.0975,-0.0955,-28.56,0.0,0.0
+crypto,1d,fade YES longshots p<=0.05,in,257,26,-0.0005,0.0142,2.51,0.012169868911340531,1.0
+crypto,1d,fade YES longshots p<=0.05,oos,252,72,-0.0283,-0.0574,-1.83,0.06747429833995522,1.0
+crypto,1d,fade NO longshots (buy YES) p>=0.95,in,82,21,-0.0972,-0.2272,-2.5,0.012411419717513805,1.0
+crypto,1d,fade NO longshots (buy YES) p>=0.95,oos,110,45,0.0042,-0.0204,-0.69,0.48884542854248236,1.0
+crypto,1d,fade YES longshots p<=0.10,in,336,42,0.0029,-0.0248,-0.63,0.5302808778268802,1.0
+crypto,1d,fade YES longshots p<=0.10,oos,546,130,-0.0301,-0.0451,-1.95,0.0513719515771609,1.0
+crypto,1d,fade NO longshots (buy YES) p>=0.90,in,116,28,-0.058,-0.1272,-1.74,0.08210666027132452,1.0
+crypto,1d,fade NO longshots (buy YES) p>=0.90,oos,270,103,0.0076,-0.0051,-0.23,0.8170623417243499,1.0
+crypto,1d,fade YES longshots p<=0.20,in,465,66,-0.0088,-0.077,-2.33,0.019975422804147325,1.0
+crypto,1d,fade YES longshots p<=0.20,oos,1137,220,-0.0141,-0.0062,-0.35,0.724485687082493,1.0
+crypto,1d,fade NO longshots (buy YES) p>=0.80,in,169,34,-0.0198,-0.0534,-1.03,0.3007489523004976,1.0
+crypto,1d,fade NO longshots (buy YES) p>=0.80,oos,536,160,-0.0013,-0.0164,-0.66,0.5092469187565252,1.0
+crypto,1d,buy NO on every contract,in,572,80,-0.0792,-0.144,-2.93,0.0033580035343514503,0.38952840998476823
+crypto,1d,buy NO on every contract,oos,2836,336,-0.0297,-0.008,-0.22,0.8286341262612122,1.0
+crypto,1d,buy YES on every contract,in,572,80,0.0242,0.097,0.66,0.5102226496474724,1.0
+crypto,1d,buy YES on every contract,oos,2836,336,-0.0554,-0.0826,-2.06,0.03950862143553602,1.0
+crypto,1h,fade YES longshots p<=0.05,in,979,148,0.0013,-0.0073,-0.64,0.5239695865791196,1.0
+crypto,1h,fade YES longshots p<=0.05,oos,938,261,0.0101,0.01,3.3,0.0009757209010861079,0.12489227533902181
+crypto,1h,fade NO longshots (buy YES) p>=0.95,in,394,127,-0.0174,-0.0234,-1.2,0.23140663133477357,1.0
+crypto,1h,fade NO longshots (buy YES) p>=0.95,oos,513,218,0.0066,0.0027,0.34,0.7307305974659575,1.0
+crypto,1h,fade YES longshots p<=0.10,in,1297,184,0.007,0.0124,1.26,0.20867701532182048,1.0
+crypto,1h,fade YES longshots p<=0.10,oos,1569,322,0.0236,0.0273,6.24,4.306843770507385e-10,5.728102214774822e-08
+crypto,1h,fade NO longshots (buy YES) p>=0.90,in,564,171,-0.0059,-0.0021,-0.13,0.8947845231759697,1.0
+crypto,1h,fade NO longshots (buy YES) p>=0.90,oos,796,300,0.0146,0.0115,1.26,0.20866002177728982,1.0
+crypto,1h,fade YES longshots p<=0.20,in,1691,204,0.0177,0.0403,4.0,6.317324430971105e-05,0.008212521760262437
+crypto,1h,fade YES longshots p<=0.20,oos,2307,354,0.0276,0.0329,4.6,4.213827992538555e-06,0.0005520114670225507
+crypto,1h,fade NO longshots (buy YES) p>=0.80,in,761,199,0.0019,0.0115,0.71,0.47578878846050277,1.0
+crypto,1h,fade NO longshots (buy YES) p>=0.80,oos,1090,349,0.021,0.0258,2.53,0.011267400888250734,1.0
+crypto,1h,buy NO on every contract,in,2708,212,-0.0032,-0.0174,-1.11,0.26489629197830933,1.0
+crypto,1h,buy NO on every contract,oos,4707,386,-0.0189,-0.036,-3.01,0.0026461960959343056,0.3228359237039853
+crypto,1h,buy YES on every contract,in,2708,212,-0.0903,-0.0815,-4.26,2.0171035767679868e-05,0.0026625767213337426
+crypto,1h,buy YES on every contract,oos,4707,386,-0.0693,-0.0686,-4.37,1.2599129978640988e-05,0.0016378868972233285
+crypto,4h,fade YES longshots p<=0.05,in,1261,156,-0.0057,-0.0259,-1.58,0.11369838500771356,1.0
+crypto,4h,fade YES longshots p<=0.05,oos,1773,261,0.005,0.0,0.0,0.999434461704074,1.0
+crypto,4h,fade NO longshots (buy YES) p>=0.95,in,521,133,-0.0128,-0.0283,-1.63,0.10278158939674187,1.0
+crypto,4h,fade NO longshots (buy YES) p>=0.95,oos,804,223,0.0105,0.0087,1.37,0.1720319629344078,1.0
+crypto,4h,fade YES longshots p<=0.10,in,1914,201,0.0048,0.0042,0.42,0.6775708793088013,1.0
+crypto,4h,fade YES longshots p<=0.10,oos,3192,360,0.0091,0.0116,1.53,0.12699342498424038,1.0
+crypto,4h,fade NO longshots (buy YES) p>=0.90,in,856,185,0.0024,0.0011,0.09,0.9246834985327872,1.0
+crypto,4h,fade NO longshots (buy YES) p>=0.90,oos,1357,318,0.0187,0.0185,2.45,0.014457040835452961,1.0
+crypto,4h,fade YES longshots p<=0.20,in,2702,210,0.0133,0.0264,2.96,0.003098016871414755,0.3624679739555263
+crypto,4h,fade YES longshots p<=0.20,oos,5206,382,0.0141,0.0136,1.83,0.06752861741950444,1.0
+crypto,4h,fade NO longshots (buy YES) p>=0.80,in,1184,205,0.0059,0.0195,1.64,0.10183887448551099,1.0
+crypto,4h,fade NO longshots (buy YES) p>=0.80,oos,1970,368,0.0233,0.0251,2.27,0.023291976912143575,1.0
+crypto,4h,buy NO on every contract,in,4555,212,0.0003,-0.0076,-0.58,0.5634199448320354,1.0
+crypto,4h,buy NO on every contract,oos,9332,390,-0.0139,-0.0305,-3.07,0.002119524871836198,0.26070155923585236
+crypto,4h,buy YES on every contract,in,4555,212,-0.0977,-0.094,-4.81,1.5258776830950893e-06,0.00020751936490093215
+crypto,4h,buy YES on every contract,oos,9332,390,-0.0782,-0.0608,-3.33,0.0008816461431464528,0.11373235246589242
+fed,15m,fade YES longshots p<=0.05,in,30,18,0.0084,0.011,2.58,0.009992857237681951,1.0
+fed,15m,fade YES longshots p<=0.05,oos,28,6,0.003,0.0029,,,1.0
+fed,15m,fade YES longshots p<=0.10,in,34,21,0.0147,0.0195,2.64,0.008204399213508351,0.910688312699427
+fed,15m,fade YES longshots p<=0.10,oos,29,6,0.0048,0.0044,,,1.0
+fed,15m,fade NO longshots (buy YES) p>=0.90,in,21,18,0.0137,0.0121,2.83,0.0047144537807026765,0.5327332772194024
+fed,15m,fade YES longshots p<=0.20,in,34,21,0.0147,0.0195,2.64,0.008204399213508351,0.910688312699427
+fed,15m,fade YES longshots p<=0.20,oos,29,6,0.0048,0.0044,,,1.0
+fed,15m,fade NO longshots (buy YES) p>=0.80,in,23,20,0.0227,0.0237,2.46,0.013769136074761601,1.0
+fed,15m,buy NO on every contract,in,26,14,0.0107,-0.1332,-1.43,0.15273334882782374,1.0
+fed,15m,buy YES on every contract,in,26,14,-0.0729,-0.2614,-2.63,0.008607200279279859,0.9381848304415046
+fed,1d,fade YES longshots p<=0.05,in,50,23,0.0055,0.0068,2.62,0.008727480379338237,0.9425678809685296
+fed,1d,fade YES longshots p<=0.05,oos,41,7,0.0032,0.003,,,1.0
+fed,1d,fade NO longshots (buy YES) p>=0.95,in,39,22,0.0053,0.0069,2.83,0.004587364985812359,0.5229596083826089
+fed,1d,fade NO longshots (buy YES) p>=0.95,oos,27,7,0.0045,0.0046,,,1.0
+fed,1d,fade YES longshots p<=0.10,in,55,24,0.0107,0.0139,2.36,0.018043470232274483,1.0
+fed,1d,fade YES longshots p<=0.10,oos,41,7,0.0032,0.003,,,1.0
+fed,1d,fade NO longshots (buy YES) p>=0.90,in,42,22,0.009,0.0099,3.88,0.00010335404903938361,0.013229318277041102
+fed,1d,fade NO longshots (buy YES) p>=0.90,oos,28,7,0.006,0.006,,,1.0
+fed,1d,fade YES longshots p<=0.20,in,55,24,0.0107,0.0139,2.36,0.018043470232274483,1.0
+fed,1d,fade YES longshots p<=0.20,oos,41,7,0.0032,0.003,,,1.0
+fed,1d,fade NO longshots (buy YES) p>=0.80,in,44,22,0.0149,0.0133,3.71,0.00020555173432579288,0.025533424690110662
+fed,1d,fade NO longshots (buy YES) p>=0.80,oos,28,7,0.006,0.006,,,1.0
+fed,1d,buy NO on every contract,in,29,15,0.0069,-0.1256,-1.58,0.11340779772930842,1.0
+fed,1d,buy YES on every contract,in,29,15,-0.0843,-0.378,-5.44,5.2010908691002555e-08,7.177505399358353e-06
+fed,1h,fade YES longshots p<=0.05,in,27,19,0.0101,0.0108,3.86,0.00011235252548580377,0.014268770736697078
+fed,1h,fade YES longshots p<=0.05,oos,27,7,0.0035,0.0027,,,1.0
+fed,1h,fade YES longshots p<=0.10,in,29,21,0.0147,0.0175,2.48,0.013279228540118426,1.0
+fed,1h,fade YES longshots p<=0.10,oos,28,7,0.0053,0.0038,,,1.0
+fed,1h,fade NO longshots (buy YES) p>=0.90,in,20,15,0.0111,0.0092,3.71,0.0002042673975208853,0.025533424690110662
+fed,1h,fade NO longshots (buy YES) p>=0.90,oos,20,6,0.0126,0.0114,,,1.0
+fed,1h,fade YES longshots p<=0.20,in,29,21,0.0147,0.0175,2.48,0.013279228540118426,1.0
+fed,1h,fade YES longshots p<=0.20,oos,28,7,0.0053,0.0038,,,1.0
+fed,1h,fade NO longshots (buy YES) p>=0.80,in,22,17,0.0229,0.0269,2.84,0.004482591316193663,0.5154980013622712
+fed,1h,fade NO longshots (buy YES) p>=0.80,oos,20,6,0.0126,0.0114,,,1.0
+fed,1h,buy NO on every contract,in,24,14,0.0115,-0.2015,-2.62,0.008783202813256175,0.9425678809685296
+fed,1h,buy YES on every contract,in,24,14,-0.082,-0.3966,-4.39,1.1553420263599179e-05,0.0015366048950586908
+fed,4h,fade YES longshots p<=0.05,in,31,21,0.01,0.0096,3.1,0.0019156020306467791,0.22604103961631994
+fed,4h,fade YES longshots p<=0.05,oos,31,7,0.0029,0.0024,,,1.0
+fed,4h,fade NO longshots (buy YES) p>=0.95,in,29,19,0.0061,0.006,2.61,0.009101003103693772,0.9556053258878461
+fed,4h,fade YES longshots p<=0.10,in,34,23,0.0144,0.0149,2.52,0.011614887246916172,1.0
+fed,4h,fade YES longshots p<=0.10,oos,32,7,0.0055,0.0043,,,1.0
+fed,4h,fade NO longshots (buy YES) p>=0.90,in,31,20,0.0087,0.0082,3.25,0.001154177716878646,0.13965550374231617
+fed,4h,fade YES longshots p<=0.20,in,34,23,0.0144,0.0149,2.52,0.011614887246916172,1.0
+fed,4h,fade YES longshots p<=0.20,oos,32,7,0.0055,0.0043,,,1.0
+fed,4h,fade NO longshots (buy YES) p>=0.80,in,33,20,0.0164,0.0152,2.61,0.008936851743617913,0.9473062848234988
+fed,4h,buy NO on every contract,in,28,14,0.004,-0.0741,-1.14,0.25537577872864725,1.0
+fed,4h,buy YES on every contract,in,28,14,-0.0703,-0.2589,-3.9,9.472250395070603e-05,0.012219203009641078
+index,15m,fade YES longshots p<=0.05,in,4177,669,-0.0011,-0.0004,-0.25,0.8045033908236856,1.0
+index,15m,fade YES longshots p<=0.05,oos,4551,266,-0.0008,-0.0049,-1.3,0.19199303328748063,1.0
+index,15m,fade NO longshots (buy YES) p>=0.95,in,1294,467,0.0022,0.0056,2.24,0.025310344103078197,1.0
+index,15m,fade NO longshots (buy YES) p>=0.95,oos,4626,265,0.0026,-0.0072,-1.18,0.23646847030416818,1.0
+index,15m,fade YES longshots p<=0.10,in,4696,670,0.0004,-0.0013,-0.48,0.6309053624784537,1.0
+index,15m,fade YES longshots p<=0.10,oos,7238,266,0.0048,0.0007,0.18,0.8598645622226999,1.0
+index,15m,fade NO longshots (buy YES) p>=0.90,in,1637,551,-0.002,0.0001,0.01,0.993635411517521,1.0
+index,15m,fade NO longshots (buy YES) p>=0.90,oos,7361,265,0.0066,-0.0022,-0.3,0.7642111539332557,1.0
+index,15m,fade YES longshots p<=0.20,in,5227,671,-0.0028,-0.0047,-1.2,0.22968371680858102,1.0
+index,15m,fade YES longshots p<=0.20,oos,10418,266,0.0079,0.0019,0.4,0.6898361624503315,1.0
+index,15m,fade NO longshots (buy YES) p>=0.80,in,2123,611,-0.0088,-0.0043,-0.52,0.6002135858510489,1.0
+index,15m,fade NO longshots (buy YES) p>=0.80,oos,10913,266,0.0104,0.0036,0.47,0.6395965617842967,1.0
+index,15m,buy NO on every contract,in,4907,670,-0.0243,-0.0332,-4.78,1.7276154831158408e-06,0.0002332280902206385
+index,15m,buy NO on every contract,oos,31291,266,-0.0219,-0.0356,-3.2,0.0013938041764602893,0.17561932623399645
+index,15m,buy YES on every contract,in,4907,670,-0.0331,-0.0364,-4.9,9.596131576028455e-07,0.00013146700259158983
+index,15m,buy YES on every contract,oos,31291,266,-0.0365,-0.03,-2.41,0.015945292415163737,1.0
+index,1d,fade YES longshots p<=0.05,in,970,204,-0.0097,-0.0025,-0.56,0.5723712637416463,1.0
+index,1d,fade YES longshots p<=0.05,oos,116,43,-0.0785,-0.088,-1.97,0.048558924389415115,1.0
+index,1d,fade NO longshots (buy YES) p>=0.95,in,25,17,-0.067,-0.1062,-1.47,0.14233042476613278,1.0
+index,1d,fade YES longshots p<=0.10,in,1370,224,-0.0086,0.0063,1.22,0.22260729124717216,1.0
+index,1d,fade YES longshots p<=0.10,oos,240,61,-0.0333,-0.0147,-0.62,0.532629366199477,1.0
+index,1d,fade NO longshots (buy YES) p>=0.90,in,37,24,-0.0794,-0.1421,-1.97,0.04850862481157581,1.0
+index,1d,fade NO longshots (buy YES) p>=0.90,oos,25,14,-0.0956,-0.0669,-1.59,0.1122484892083806,1.0
+index,1d,fade YES longshots p<=0.20,in,2031,242,-0.0039,0.0089,1.34,0.18090290443156443,1.0
+index,1d,fade YES longshots p<=0.20,oos,483,79,-0.0046,-0.0021,-0.12,0.9071921362455371,1.0
+index,1d,fade NO longshots (buy YES) p>=0.80,in,52,31,-0.1372,-0.2207,-2.36,0.018143106093214234,1.0
+index,1d,fade NO longshots (buy YES) p>=0.80,oos,43,24,-0.0619,-0.0685,-0.78,0.43552193667837225,1.0
+index,1d,buy NO on every contract,in,2135,260,-0.0096,-0.023,-1.32,0.18780328319044415,1.0
+index,1d,buy NO on every contract,oos,644,94,-0.0014,-0.0549,-1.11,0.2671723187594268,1.0
+index,1d,buy YES on every contract,in,2135,260,-0.1079,-0.0809,-1.68,0.09385456879236531,1.0
+index,1d,buy YES on every contract,oos,644,94,-0.1199,-0.0724,-0.82,0.40959524359663435,1.0
+index,1h,fade YES longshots p<=0.05,in,3830,670,-0.0019,0.0003,0.13,0.8927713163469453,1.0
+index,1h,fade YES longshots p<=0.05,oos,731,240,0.0046,0.0072,1.31,0.19100844181836507,1.0
+index,1h,fade NO longshots (buy YES) p>=0.95,in,1013,382,-0.0058,-0.0018,-0.39,0.6942256102293463,1.0
+index,1h,fade NO longshots (buy YES) p>=0.95,oos,364,186,0.0073,0.0088,1.68,0.092115245486033,1.0
+index,1h,fade YES longshots p<=0.10,in,4449,673,-0.001,0.0008,0.31,0.7580402973404381,1.0
+index,1h,fade YES longshots p<=0.10,oos,1129,261,0.0031,0.0026,0.38,0.7033321794049983,1.0
+index,1h,fade NO longshots (buy YES) p>=0.90,in,1279,430,-0.0051,-0.0005,-0.08,0.9366211064345578,1.0
+index,1h,fade NO longshots (buy YES) p>=0.90,oos,574,240,0.0079,0.0122,1.3,0.193499381395136,1.0
+index,1h,fade YES longshots p<=0.20,in,5301,673,0.0028,0.0042,1.36,0.1747104666888335,1.0
+index,1h,fade YES longshots p<=0.20,oos,1564,264,0.0019,0.0039,0.57,0.5715453382920033,1.0
+index,1h,fade NO longshots (buy YES) p>=0.80,in,1686,497,-0.0056,0.006,0.68,0.49862946760157767,1.0
+index,1h,fade NO longshots (buy YES) p>=0.80,oos,803,259,-0.005,-0.0079,-0.57,0.5657296223541834,1.0
+index,1h,buy NO on every contract,in,6491,670,-0.0143,-0.0211,-3.51,0.00045412718481774306,0.05540351654776465
+index,1h,buy NO on every contract,oos,3327,265,-0.0108,-0.0078,-0.59,0.5551908432081014,1.0
+index,1h,buy YES on every contract,in,6491,670,-0.0518,-0.0518,-6.55,5.7080340454263023e-11,8.162488684959612e-09
+index,1h,buy YES on every contract,oos,3327,265,-0.0555,-0.0557,-3.13,0.00173971423884689,0.21746427985586125
+index,4h,fade YES longshots p<=0.05,in,5896,674,-0.0035,-0.0023,-1.05,0.29179695428801544,1.0
+index,4h,fade YES longshots p<=0.05,oos,1080,249,0.0022,0.0065,1.11,0.2657915817007064,1.0
+index,4h,fade NO longshots (buy YES) p>=0.95,in,1524,374,-0.0075,-0.0053,-0.96,0.33758536153279595,1.0
+index,4h,fade NO longshots (buy YES) p>=0.95,oos,552,206,0.0045,0.006,0.78,0.43251121688409944,1.0
+index,4h,fade YES longshots p<=0.10,in,7238,674,-0.0027,-0.0028,-1.03,0.30455069888101427,1.0
+index,4h,fade YES longshots p<=0.10,oos,1908,264,0.0055,0.002,0.29,0.7693691112594385,1.0
+index,4h,fade NO longshots (buy YES) p>=0.90,in,1896,390,-0.0081,-0.0097,-1.51,0.130632058358211,1.0
+index,4h,fade NO longshots (buy YES) p>=0.90,oos,981,242,0.014,0.0179,2.02,0.04354845082725167,1.0
+index,4h,fade YES longshots p<=0.20,in,8801,675,-0.0035,-0.0059,-1.64,0.10121083934719022,1.0
+index,4h,fade YES longshots p<=0.20,oos,2872,264,0.005,0.0041,0.63,0.5307825013891398,1.0
+index,4h,fade NO longshots (buy YES) p>=0.80,in,2331,411,-0.0073,-0.0059,-0.76,0.4496941345537775,1.0
+index,4h,fade NO longshots (buy YES) p>=0.80,oos,1417,259,0.0199,0.0223,2.26,0.023665755442341396,1.0
+index,4h,buy NO on every contract,in,10537,675,-0.0186,-0.0167,-3.12,0.001833460839557155,0.21818183990730144
+index,4h,buy NO on every contract,oos,5881,265,-0.0194,-0.0204,-1.85,0.06447352673787932,1.0
+index,4h,buy YES on every contract,in,10537,675,-0.0484,-0.0633,-6.45,1.1137002431382825e-10,1.5814543452563612e-08
+index,4h,buy YES on every contract,oos,5881,265,-0.043,-0.0456,-2.55,0.010688491016812796,1.0
+macro,15m,fade YES longshots p<=0.05,in,21,17,0.0137,0.0131,3.8,0.00014208561522743857,0.01790278751865726
+macro,15m,fade YES longshots p<=0.05,oos,40,23,0.0193,0.0214,10.08,0.0,0.0
+macro,15m,fade NO longshots (buy YES) p>=0.95,in,28,23,0.018,0.0183,6.37,1.9060575340290598e-10,2.6875411229809743e-08
+macro,15m,fade NO longshots (buy YES) p>=0.95,oos,41,26,-0.0572,-0.0816,-1.5,0.13289469531391762,1.0
+macro,15m,fade YES longshots p<=0.10,in,42,31,-0.0088,0.0097,0.44,0.6570702743156427,1.0
+macro,15m,fade YES longshots p<=0.10,oos,66,31,0.0237,0.0246,1.6,0.10877889552358777,1.0
+macro,15m,fade NO longshots (buy YES) p>=0.90,in,45,30,0.036,0.0373,11.01,0.0,0.0
+macro,15m,fade NO longshots (buy YES) p>=0.90,oos,58,32,-0.0566,-0.0672,-1.59,0.11267754226315962,1.0
+macro,15m,fade YES longshots p<=0.20,in,84,49,-0.0507,-0.0343,-0.7,0.48656868489169725,1.0
+macro,15m,fade YES longshots p<=0.20,oos,100,38,0.0457,0.0536,2.23,0.026014792376828355,1.0
+macro,15m,fade NO longshots (buy YES) p>=0.80,in,80,44,0.0158,0.0185,0.57,0.5655800854604078,1.0
+macro,15m,fade NO longshots (buy YES) p>=0.80,oos,85,40,-0.1202,-0.1267,-2.04,0.04173320540126202,1.0
+macro,15m,buy NO on every contract,in,298,82,-0.0859,-0.0755,-0.79,0.430349650944724,1.0
+macro,15m,buy NO on every contract,oos,284,50,0.1959,0.1649,1.35,0.17829142681141108,1.0
+macro,15m,buy YES on every contract,in,298,82,0.0009,-0.0911,-1.11,0.26751874414240495,1.0
+macro,15m,buy YES on every contract,oos,284,50,-0.3034,-0.2806,-3.09,0.001977779251467471,0.24524462718196638
+macro,1d,fade YES longshots p<=0.05,in,75,43,0.0028,-0.0056,-0.26,0.7950700255777641,1.0
+macro,1d,fade YES longshots p<=0.05,oos,79,29,0.0167,0.0172,8.42,0.0,0.0
+macro,1d,fade NO longshots (buy YES) p>=0.95,in,79,46,-0.021,-0.0337,-1.25,0.212811806644444,1.0
+macro,1d,fade NO longshots (buy YES) p>=0.95,oos,96,39,-0.0465,-0.1173,-1.55,0.12022512205913483,1.0
+macro,1d,fade YES longshots p<=0.10,in,135,60,0.0079,-0.0184,-0.61,0.5409574993786499,1.0
+macro,1d,fade YES longshots p<=0.10,oos,121,38,-0.0014,-0.035,-0.84,0.3984759422974684,1.0
+macro,1d,fade NO longshots (buy YES) p>=0.90,in,118,57,-0.0288,-0.0711,-1.72,0.08495837633309788,1.0
+macro,1d,fade NO longshots (buy YES) p>=0.90,oos,135,43,-0.0303,-0.0971,-1.66,0.09752657432214074,1.0
+macro,1d,fade YES longshots p<=0.20,in,210,70,-0.0087,-0.038,-1.29,0.19705432102793763,1.0
+macro,1d,fade YES longshots p<=0.20,oos,182,44,0.0243,-0.0068,-0.17,0.8641359733392391,1.0
+macro,1d,fade NO longshots (buy YES) p>=0.80,in,197,73,-0.0507,-0.0835,-2.48,0.013173270947468119,1.0
+macro,1d,fade NO longshots (buy YES) p>=0.80,oos,185,47,-0.0649,-0.0981,-2.29,0.02178573585392729,1.0
+macro,1d,buy NO on every contract,in,608,94,0.0006,0.0923,1.51,0.13104456411858956,1.0
+macro,1d,buy NO on every contract,oos,459,53,0.1472,0.1446,2.08,0.03768447652670415,1.0
+macro,1d,buy YES on every contract,in,608,94,-0.0813,-0.1713,-2.54,0.011010787649564424,1.0
+macro,1d,buy YES on every contract,oos,459,53,-0.2287,-0.2693,-3.29,0.0010149116746458464,0.1288937826800225
+macro,1h,fade YES longshots p<=0.10,oos,21,12,-0.0021,0.0164,0.82,0.41294802168989886,1.0
+macro,1h,fade YES longshots p<=0.20,oos,32,13,0.0173,0.0357,1.07,0.2841322715018795,1.0
+macro,1h,fade NO longshots (buy YES) p>=0.80,oos,23,12,-0.2401,-0.2734,-2.09,0.03650241934706688,1.0
+macro,1h,buy NO on every contract,oos,101,20,0.2899,0.3591,2.78,0.005422103086858643,0.6560744735098958
+macro,1h,buy YES on every contract,oos,101,20,-0.4302,-0.5125,-4.97,6.672043830757701e-07,8.807097856600166e-05
+macro,4h,fade YES longshots p<=0.05,oos,50,24,0.0152,0.0159,6.56,5.455547125166049e-11,7.3649886189741665e-09
+macro,4h,fade NO longshots (buy YES) p>=0.95,oos,53,27,-0.06,-0.0691,-1.9,0.05741330341191486,1.0
+macro,4h,fade YES longshots p<=0.10,oos,90,35,0.015,0.017,1.23,0.21730599199070655,1.0
+macro,4h,fade NO longshots (buy YES) p>=0.90,oos,77,31,-0.0349,-0.0728,-1.36,0.17376596410601852,1.0
+macro,4h,fade YES longshots p<=0.20,oos,129,40,0.0304,0.0389,2.16,0.030890493181366052,1.0
+macro,4h,fade NO longshots (buy YES) p>=0.80,oos,113,39,-0.0856,-0.0955,-2.21,0.02677982112165611,1.0
+macro,4h,buy NO on every contract,in,43,21,0.0371,0.1298,0.67,0.5047711422979406,1.0
+macro,4h,buy NO on every contract,oos,326,49,0.1246,0.0387,0.45,0.6541819979669683,1.0
+macro,4h,buy YES on every contract,in,43,21,-0.1129,-0.2153,-1.0,0.31687363914079003,1.0
+macro,4h,buy YES on every contract,oos,326,49,-0.2137,-0.1779,-1.47,0.14170773332484066,1.0
+rates_fx_oil_gas,15m,fade YES longshots p<=0.05,in,849,354,0.0002,-0.0017,-0.29,0.7713612294580552,1.0
+rates_fx_oil_gas,15m,fade YES longshots p<=0.05,oos,105,42,-0.186,-0.1798,-2.61,0.008976293883888209,1.0
+rates_fx_oil_gas,15m,fade NO longshots (buy YES) p>=0.95,in,243,162,-0.0149,-0.0222,-1.55,0.12138294952453044,1.0
+rates_fx_oil_gas,15m,fade NO longshots (buy YES) p>=0.95,oos,98,33,-0.0495,-0.0874,-1.66,0.09752147883732754,1.0
+rates_fx_oil_gas,15m,fade YES longshots p<=0.10,in,1309,441,0.009,0.0145,2.76,0.00578128742320394,0.6475041913988413
+rates_fx_oil_gas,15m,fade YES longshots p<=0.10,oos,116,47,-0.1719,-0.1739,-2.47,0.013400343173937346,1.0
+rates_fx_oil_gas,15m,fade NO longshots (buy YES) p>=0.90,in,465,250,0.0085,0.0067,0.67,0.5059238814777851,1.0
+rates_fx_oil_gas,15m,fade NO longshots (buy YES) p>=0.90,oos,103,38,-0.054,-0.0959,-1.48,0.13770373425929217,1.0
+rates_fx_oil_gas,15m,fade YES longshots p<=0.20,in,1895,497,0.0208,0.0258,3.6,0.00031584088882641304,0.0388484293256488
+rates_fx_oil_gas,15m,fade YES longshots p<=0.20,oos,125,52,-0.1683,-0.1644,-2.53,0.011303141653292492,1.0
+rates_fx_oil_gas,15m,fade NO longshots (buy YES) p>=0.80,in,848,365,0.0034,0.006,0.48,0.6333684880892871,1.0
+rates_fx_oil_gas,15m,fade NO longshots (buy YES) p>=0.80,oos,110,43,-0.0604,-0.0977,-1.63,0.10209479630589269,1.0
+rates_fx_oil_gas,15m,buy NO on every contract,in,4363,544,-0.0137,-0.0071,-0.37,0.713566599740443,1.0
+rates_fx_oil_gas,15m,buy NO on every contract,oos,80,46,0.0327,0.0742,0.36,0.720546221875054,1.0
+rates_fx_oil_gas,15m,buy YES on every contract,in,4363,544,-0.0766,-0.1218,-5.72,1.0806360473125665e-08,1.5020841057644674e-06
+rates_fx_oil_gas,15m,buy YES on every contract,oos,80,46,-0.1561,0.1379,0.23,0.8214465443304331,1.0
+rates_fx_oil_gas,1d,fade YES longshots p<=0.05,in,325,120,-0.0093,-0.0069,-0.75,0.4504616431016788,1.0
+rates_fx_oil_gas,1d,fade YES longshots p<=0.05,oos,144,46,-0.0265,-0.003,-0.49,0.6230028302947965,1.0
+rates_fx_oil_gas,1d,fade NO longshots (buy YES) p>=0.95,in,74,58,-0.0033,0.002,0.24,0.8121248486500714,1.0
+rates_fx_oil_gas,1d,fade NO longshots (buy YES) p>=0.95,oos,67,30,-0.3115,-0.1903,-1.67,0.09547952678531191,1.0
+rates_fx_oil_gas,1d,fade YES longshots p<=0.10,in,502,162,-0.0341,-0.0294,-2.12,0.03423182173244044,1.0
+rates_fx_oil_gas,1d,fade YES longshots p<=0.10,oos,163,49,-0.0219,0.0015,0.21,0.8320250700373355,1.0
+rates_fx_oil_gas,1d,fade NO longshots (buy YES) p>=0.90,in,85,67,0.0052,0.0115,1.36,0.17296475066156325,1.0
+rates_fx_oil_gas,1d,fade NO longshots (buy YES) p>=0.90,oos,72,30,-0.3145,-0.1966,-1.76,0.07899881784239415,1.0
+rates_fx_oil_gas,1d,fade YES longshots p<=0.20,in,782,199,-0.0269,-0.0137,-1.01,0.31042798867831856,1.0
+rates_fx_oil_gas,1d,fade YES longshots p<=0.20,oos,180,52,-0.0116,0.0168,2.43,0.015119945778548027,1.0
+rates_fx_oil_gas,1d,fade NO longshots (buy YES) p>=0.80,in,100,80,-0.0157,-0.0124,-0.51,0.606881418900411,1.0
+rates_fx_oil_gas,1d,fade NO longshots (buy YES) p>=0.80,oos,76,34,-0.2923,-0.152,-1.4,0.16107711099446442,1.0
+rates_fx_oil_gas,1d,buy NO on every contract,in,818,228,-0.0325,-0.0938,-2.59,0.00952530481540248,0.9906317008018579
+rates_fx_oil_gas,1d,buy NO on every contract,oos,139,52,0.1149,0.1598,0.94,0.3483349169227834,1.0
+rates_fx_oil_gas,1d,buy YES on every contract,in,818,228,-0.036,-0.1081,-1.17,0.24289885820084378,1.0
+rates_fx_oil_gas,1d,buy YES on every contract,oos,139,52,-0.4031,-0.5528,-8.25,2.220446049250313e-16,3.042011087472929e-14
+rates_fx_oil_gas,1h,fade YES longshots p<=0.05,in,722,302,0.0021,0.0075,1.73,0.08328353207635164,1.0
+rates_fx_oil_gas,1h,fade YES longshots p<=0.05,oos,78,36,-0.0185,-0.0344,-0.99,0.32280943561259656,1.0
+rates_fx_oil_gas,1h,fade NO longshots (buy YES) p>=0.95,in,94,86,-0.0053,-0.0067,-0.47,0.6406081137687745,1.0
+rates_fx_oil_gas,1h,fade NO longshots (buy YES) p>=0.95,oos,39,27,-0.1509,-0.1681,-1.59,0.1109581278789975,1.0
+rates_fx_oil_gas,1h,fade YES longshots p<=0.10,in,1221,409,0.0064,0.0129,2.22,0.02615571898004765,1.0
+rates_fx_oil_gas,1h,fade YES longshots p<=0.10,oos,82,38,-0.0148,-0.028,-0.83,0.40558162106784357,1.0
+rates_fx_oil_gas,1h,fade NO longshots (buy YES) p>=0.90,in,178,141,-0.0198,-0.0145,-0.78,0.43307887518238797,1.0
+rates_fx_oil_gas,1h,fade NO longshots (buy YES) p>=0.90,oos,45,29,-0.235,-0.2235,-2.0,0.04574554959285404,1.0
+rates_fx_oil_gas,1h,fade YES longshots p<=0.20,in,1973,484,0.0083,0.0078,0.8,0.423714478013804,1.0
+rates_fx_oil_gas,1h,fade YES longshots p<=0.20,oos,90,41,-0.0014,-0.0031,-0.12,0.9055625669939127,1.0
+rates_fx_oil_gas,1h,fade NO longshots (buy YES) p>=0.80,in,336,232,0.0042,0.0167,1.1,0.2716562385842498,1.0
+rates_fx_oil_gas,1h,fade NO longshots (buy YES) p>=0.80,oos,48,31,-0.2349,-0.2195,-2.26,0.023863592650771537,1.0
+rates_fx_oil_gas,1h,buy NO on every contract,in,4272,543,-0.0372,-0.0324,-1.68,0.09377805641463244,1.0
+rates_fx_oil_gas,1h,buy NO on every contract,oos,64,33,0.1972,0.8387,2.64,0.008253806344831638,0.9904567613797965
+rates_fx_oil_gas,1h,buy YES on every contract,in,4272,543,-0.05,-0.0735,-3.14,0.0017133972241156759,0.2056076668938811
+rates_fx_oil_gas,1h,buy YES on every contract,oos,64,33,-0.4161,-0.6138,-7.6,2.9531932455029164e-14,4.016342813883966e-12
+rates_fx_oil_gas,4h,fade YES longshots p<=0.05,in,637,309,-0.0035,-0.0086,-0.96,0.33741609347751567,1.0
+rates_fx_oil_gas,4h,fade YES longshots p<=0.05,oos,133,51,-0.0783,-0.0643,-1.98,0.04778231460382942,1.0
+rates_fx_oil_gas,4h,fade NO longshots (buy YES) p>=0.95,in,66,54,-0.017,-0.0225,-0.67,0.5041392796381101,1.0
+rates_fx_oil_gas,4h,fade NO longshots (buy YES) p>=0.95,oos,67,39,-0.3115,-0.2398,-1.89,0.058112631086318034,1.0
+rates_fx_oil_gas,4h,fade YES longshots p<=0.10,in,1219,399,-0.0038,-0.0166,-1.6,0.10893521202816792,1.0
+rates_fx_oil_gas,4h,fade YES longshots p<=0.10,oos,147,53,-0.0652,-0.0527,-1.76,0.0787837840467045,1.0
+rates_fx_oil_gas,4h,fade NO longshots (buy YES) p>=0.90,in,111,91,-0.0033,0.0029,0.14,0.8856734769737009,1.0
+rates_fx_oil_gas,4h,fade NO longshots (buy YES) p>=0.90,oos,76,42,-0.3223,-0.2599,-2.11,0.034723121951638625,1.0
+rates_fx_oil_gas,4h,fade YES longshots p<=0.20,in,2288,485,0.0001,-0.0173,-1.54,0.12342267323223477,1.0
+rates_fx_oil_gas,4h,fade YES longshots p<=0.20,oos,167,58,-0.0669,-0.0594,-2.06,0.039091574106669746,1.0
+rates_fx_oil_gas,4h,fade NO longshots (buy YES) p>=0.80,in,184,130,-0.0162,-0.0175,-0.65,0.5130666712367318,1.0
+rates_fx_oil_gas,4h,fade NO longshots (buy YES) p>=0.80,oos,83,46,-0.299,-0.2178,-2.1,0.03543607365247636,1.0
+rates_fx_oil_gas,4h,buy NO on every contract,in,4173,549,-0.0403,-0.0703,-4.06,4.9487524215630074e-05,0.00648286567224754
+rates_fx_oil_gas,4h,buy NO on every contract,oos,117,47,0.0879,0.1281,0.53,0.5965111188337187,1.0
+rates_fx_oil_gas,4h,buy YES on every contract,in,4173,549,-0.039,0.0182,0.54,0.5923614269098318,1.0
+rates_fx_oil_gas,4h,buy YES on every contract,oos,117,47,-0.2378,-0.2381,-1.1,0.27088013305793535,1.0
