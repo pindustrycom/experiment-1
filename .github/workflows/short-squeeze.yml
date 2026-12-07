@@ -2,12 +2,12 @@ name: Short squeeze / borrow fee research data
 
 # Research only, paper only (research/short_squeeze). Fetches free short interest (FINRA), daily short volume
 # (FINRA Reg SHO), fails-to-deliver (SEC), borrow fees (IBKR / iBorrowDesk) and prices, which the sandbox can't reach.
-# Everything goes to the squeeze-data release. No trading.
+# Everything goes to the squeeze-data release. A job skips when its asset is already there. No trading.
 
 on:
   push:
     branches: ["claude/project-thread-8pj6al"]
-    paths: ["research/short_squeeze/*.sh", "research/short_squeeze/fetch*.py", ".github/workflows/short-squeeze.yml"]
+    paths: ["research/short_squeeze/fetch.py", "research/short_squeeze/tickers/**", ".github/workflows/short-squeeze.yml"]
   workflow_dispatch:
 
 permissions:
@@ -15,22 +15,75 @@ permissions:
 
 concurrency:
   group: short-squeeze-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   GH_TOKEN: ${{ github.token }}
   SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+  REL: squeeze-data
 
 jobs:
-  probe:
+  setup:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    outputs:
+      have: ${{ steps.a.outputs.have }}
+      chunks: ${{ steps.a.outputs.chunks }}
     steps:
       - uses: actions/checkout@v5
-      - run: bash research/short_squeeze/probe.sh
-      - name: Upload
+      - id: a
         run: |
-          gh release view squeeze-data --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create squeeze-data --repo "$GITHUB_REPOSITORY" --title "Short squeeze test data" \
+          gh release view $REL --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create $REL --repo "$GITHUB_REPOSITORY" --title "Short squeeze test data" \
               --notes "Data from .github/workflows/short-squeeze.yml (research only)." --prerelease
-          gh release upload squeeze-data /tmp/sq/probe.txt --repo "$GITHUB_REPOSITORY" --clobber
+          echo "have=$(gh release view $REL --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[].name]|join(",")')" >> $GITHUB_OUTPUT
+          echo "chunks=$(ls research/short_squeeze/tickers/*.txt 2>/dev/null | xargs -n1 basename 2>/dev/null | jq -R . | jq -sc .)" >> $GITHUB_OUTPUT
+
+  base:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [si, ftd, ib, "shvol 2009", "shvol 2010", "shvol 2011", "shvol 2012", "shvol 2013", "shvol 2014", "shvol 2015",
+              "shvol 2016", "shvol 2017", "shvol 2018", "shvol 2019", "shvol 2020", "shvol 2021", "shvol 2022",
+              "shvol 2023", "shvol 2024", "shvol 2025", "shvol 2026"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - id: c
+        run: |
+          set -- ${{ matrix.job }}
+          case $1 in si) n=finra_si.parquet;; ftd) n=sec_ftd.parquet;; shvol) n=shvol_$2.parquet;; *) n=none;; esac
+          if [[ ",${{ needs.setup.outputs.have }}," == *",$n,"* ]]; then echo skip=1 >> $GITHUB_OUTPUT; fi
+      - if: steps.c.outputs.skip != '1'
+        run: |
+          pip install -q pandas pyarrow requests
+          python research/short_squeeze/fetch.py ${{ matrix.job }} /tmp/o 2>&1 | tail -40
+          ls -la /tmp/o
+          for i in 1 2 3 4; do gh release upload $REL /tmp/o/* --repo "$GITHUB_REPOSITORY" --clobber && break; sleep $((i*20)); done
+
+  tickers:
+    needs: setup
+    if: needs.setup.outputs.chunks != '[]' && needs.setup.outputs.chunks != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        f: ${{ fromJSON(needs.setup.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: |
+          pip install -q pandas pyarrow requests yfinance
+          f=research/short_squeeze/tickers/${{ matrix.f }}
+          case ${{ matrix.f }} in ibd*) cmd=ibd;; *) cmd=px;; esac
+          n=$([ $cmd = ibd ] && echo iborrowdesk.parquet || echo px_${{ matrix.f }} | sed 's/\.txt$/.parquet/')
+          if [[ ",${{ needs.setup.outputs.have }}," == *",$n,"* ]]; then echo skip; exit 0; fi
+          python research/short_squeeze/fetch.py $cmd /tmp/o $f 2>&1 | tail -40
+          ls -la /tmp/o
+          for i in 1 2 3 4; do gh release upload $REL /tmp/o/* --repo "$GITHUB_REPOSITORY" --clobber && break; sleep $((i*20)); done
