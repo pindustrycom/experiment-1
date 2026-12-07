@@ -1,0 +1,45 @@
+name: FX carry re-check
+
+# Research only, paper only (research/fx_carry): Kakushadze & Serur's 8.2 currency carry with BIS policy rates (FRED
+# as fallback), Yahoo G10 spot from 2000 and the CurrencyShares funds, after costs, through the latest close.
+# Results: the log, the job summary and the run's artifact.
+
+on:
+  pull_request:
+    paths: ["research/fx_carry/**", ".github/workflows/fx-carry.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fx-carry-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: research/fx_carry
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: ruff check . && python -m pytest -q
+      - name: Backtest
+        run: |
+          set -o pipefail
+          python study.py /tmp/fxc out | tee /tmp/log.txt
+          cat out/table.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fx-carry
+          path: |
+            research/fx_carry/out
+            /tmp/log.txt
