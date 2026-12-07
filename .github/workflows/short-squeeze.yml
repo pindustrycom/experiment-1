@@ -1,0 +1,36 @@
+name: Short squeeze / borrow fee research data
+
+# Research only, paper only (research/short_squeeze). Fetches free short interest (FINRA), daily short volume
+# (FINRA Reg SHO), fails-to-deliver (SEC), borrow fees (IBKR / iBorrowDesk) and prices, which the sandbox can't reach.
+# Everything goes to the squeeze-data release. No trading.
+
+on:
+  push:
+    branches: ["claude/project-thread-8pj6al"]
+    paths: ["research/short_squeeze/*.sh", "research/short_squeeze/fetch*.py", ".github/workflows/short-squeeze.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: short-squeeze-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash research/short_squeeze/probe.sh
+      - name: Upload
+        run: |
+          gh release view squeeze-data --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create squeeze-data --repo "$GITHUB_REPOSITORY" --title "Short squeeze test data" \
+              --notes "Data from .github/workflows/short-squeeze.yml (research only)." --prerelease
+          gh release upload squeeze-data /tmp/sq/probe.txt --repo "$GITHUB_REPOSITORY" --clobber
