@@ -6,7 +6,8 @@ Sources (all free):
     grade, action (up/down/main/init/reit) and, where Yahoo has it, prior and current price target.
   * Finnhub (FINNHUB_API_KEY, free tier): /stock/recommendation monthly buy/hold/sell counts; also probes
     /stock/eps-estimate and /stock/upgrade-downgrade to record whether the free tier serves them.
-Writes data/events.csv.gz, data/finnhub_rec.csv.gz, data/coverage.json.
+  * Yahoo earnings dates: consensus EPS estimate before each report and reported EPS.
+Writes data/events.csv.gz, data/earnings.csv.gz, data/finnhub_rec.csv.gz, data/coverage.json.
 """
 from __future__ import annotations
 
@@ -53,6 +54,21 @@ def yahoo(sym: str) -> pd.DataFrame:
     return pd.DataFrame({"error": ["rate limited"]})
 
 
+def earnings(sym: str) -> pd.DataFrame:
+    """Past report dates with the consensus EPS estimate just before the report and the reported EPS (Sharma's ARS
+    factor uses the standardized surprise, SUE)."""
+    for k in range(3):
+        try:
+            e = yf.Ticker(sym).get_earnings_dates(limit=64)
+            return e.reset_index() if e is not None and len(e) else pd.DataFrame()
+        except Exception as ex:  # noqa: BLE001
+            if "Too Many" in str(ex) or "429" in str(ex):
+                time.sleep(30 * (k + 1))
+                continue
+            return pd.DataFrame()
+    return pd.DataFrame()
+
+
 def finnhub(path: str, sym: str, key: str):
     r = requests.get(f"https://finnhub.io/api/v1/{path}", params={"symbol": sym, "token": key}, timeout=30)
     if r.status_code == 429:
@@ -68,7 +84,7 @@ def main() -> None:
     if only:
         tk = tk[tk["yahoo"].isin(only)]
     cov: dict = {"labels": len(tk)}
-    frames, errs = [], 0
+    frames, earn, errs = [], [], 0
     for i, r in enumerate(tk.itertuples()):
         d = yahoo(r.yahoo.replace(".", "-"))
         if "error" in d.columns:
@@ -76,11 +92,18 @@ def main() -> None:
         elif len(d):
             d.insert(0, "label", r.label)
             frames.append(d)
+        e = earnings(r.yahoo.replace(".", "-"))
+        if len(e):
+            e.insert(0, "label", r.label)
+            earn.append(e)
         if i % 50 == 0:
             print(f"yahoo {i}/{len(tk)} labels, {len(frames)} with data, {errs} errors", flush=True)
         time.sleep(0.4)
     ev = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
     ev.to_csv(OUT / "events.csv.gz", index=False)
+    er = pd.concat(earn, ignore_index=True) if earn else pd.DataFrame()
+    er.to_csv(OUT / "earnings.csv.gz", index=False)
+    cov.update(earnings_labels=int(er["label"].nunique()) if len(er) else 0, earnings_rows=len(er))
     cov.update(yahoo_labels_with_data=int(ev["label"].nunique()) if len(ev) else 0, yahoo_rows=len(ev), yahoo_errors=errs,
                yahoo_columns=list(map(str, ev.columns)))
     if len(ev):
