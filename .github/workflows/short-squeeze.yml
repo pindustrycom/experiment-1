@@ -60,7 +60,7 @@ jobs:
       - if: steps.c.outputs.skip != '1'
         run: |
           pip install -q pandas pyarrow requests
-          python research/short_squeeze/fetch.py ${{ matrix.job }} /tmp/o 2>&1 | tail -40
+          set -- ${{ matrix.job }}; python research/short_squeeze/fetch.py $1 /tmp/o ${2:-} 2>&1 | tail -40
           ls -la /tmp/o
           for i in 1 2 3 4; do gh release upload $REL /tmp/o/* --repo "$GITHUB_REPOSITORY" --clobber && break; sleep $((i*20)); done
 

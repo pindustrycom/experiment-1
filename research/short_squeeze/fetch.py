@@ -46,7 +46,7 @@ def si(out):
         r = get(f"https://cdn.finra.org/equity/otcmarket/biweekly/shrt{d:%Y%m%d}.csv", tries=2)
         if r is None or len(r.content) < 1000:
             return None
-        df = pd.read_csv(io.BytesIO(r.content), sep="|", dtype=str)
+        df = pd.read_csv(io.BytesIO(r.content), sep="|", dtype=str, quoting=3, on_bad_lines="skip")
         return df
     with cf.ThreadPoolExecutor(16) as ex:
         for d, df in zip(ds, ex.map(one, ds)):
@@ -69,7 +69,7 @@ def shvol(out, year):
         r = get(f"https://cdn.finra.org/equity/regsho/daily/CNMSshvol{d:%Y%m%d}.txt", tries=2)
         if r is None:
             return None
-        df = pd.read_csv(io.StringIO(r.text), sep="|", dtype={"Symbol": str}, on_bad_lines="skip")
+        df = pd.read_csv(io.StringIO(r.text), sep="|", dtype={"Symbol": str}, quoting=3, on_bad_lines="skip")
         df = df[pd.to_numeric(df["Date"], errors="coerce").notna()]
         return df[["Date", "Symbol", "ShortVolume", "ShortExemptVolume", "TotalVolume"]]
     frames = []
@@ -98,7 +98,7 @@ def ftd(out):
             if r is not None and r.content[:2] == b"PK":
                 z = zipfile.ZipFile(io.BytesIO(r.content))
                 raw = z.read(z.namelist()[0]).decode("latin-1")
-                df = pd.read_csv(io.StringIO(raw), sep="|", dtype=str, on_bad_lines="skip")
+                df = pd.read_csv(io.StringIO(raw), sep="|", dtype=str, quoting=3, on_bad_lines="skip")
                 df.columns = [c.strip().upper().replace(" ", "_") for c in df.columns]
                 return df
         return None
