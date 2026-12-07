@@ -1,0 +1,219 @@
+ticker,first_filing,announce,jump_abn,forms,roles,n_partners,acquirer,stock_component,vol_ratio,target,last_trade,days_to_last,outcome,type,confirmed
+CFC-200806,2008-06-03,2008-01-10,0.5071,425,target,1,BAC,True,0.455,True,2008-06-30,118,completed,stock,True
+MET,2008-07-22,2008-02-07,0.0596,425,target,1,RGA,True,0.807,True,2026-12-03,4735,broken,stock,False
+F,2008-06-10,2008-04-24,0.1127,SC TO-T,target,1,,False,1.443,True,2026-12-03,4682,broken,cash,False
+NYX-201311,2008-06-09,2008-05-06,0.063,425,target,1,,True,0.653,True,2013-11-12,1391,delisted_late,stock,False
+WFC,2008-10-03,2008-07-16,0.2814,425,target,1,,True,1.78,True,2026-12-03,4625,broken,stock,False
+JCI,2008-08-28,2008-07-31,0.0598,S-4,target,1,,True,1.167,True,2026-12-03,4614,broken,stock,False
+KG-201102,2008-09-30,2008-09-04,0.0811,SC TO-T,target,1,,False,0.983,True,2011-02-28,625,delisted_late,cash,False
+CF,2009-02-25,2008-10-08,0.1532,"425,SC 14D9,SC TO-T",target,1,,True,1.201,True,2026-12-03,4566,broken,stock,False
+CTX-200908,2009-04-08,2008-10-29,0.201,"425,DEFM14A","either,target",1,PHM,True,0.57,True,2009-08-18,201,completed,stock,False
+TSN,2009-06-26,2009-02-27,0.0768,S-4,target,47,,True,0.791,True,2026-12-03,4469,broken,stock,False
+BJS-201004,2009-08-31,2009-04-21,0.0807,425,target,1,,True,1.055,True,2010-04-28,257,completed,stock,False
+GT,2010-02-02,2009-07-30,0.1242,S-4,target,12,,True,0.72,True,2026-12-03,4363,broken,stock,False
+SWK,2010-01-07,2009-11-03,0.0965,425,target,1,,True,1.008,True,2026-12-03,4296,broken,stock,False
+RX-201002,2009-11-25,2009-11-05,0.2163,"DEFM14A,PREM14A",either,0,,False,0.14,True,2010-02-25,75,completed,cash,True
+XTO-201006,2009-12-14,2009-12-14,0.145,"425,DEFM14A","either,target",1,,True,0.386,True,2010-06-25,133,completed,stock,True
+WMB,2010-01-19,2010-01-19,0.0608,425,target,1,,True,1.303,True,2026-12-03,4245,broken,stock,False
+BRK-B,2010-01-21,2010-01-21,0.064,425,target,1,,True,2.429,True,2026-12-03,4243,broken,stock,False
+ARG-201605,2010-02-22,2010-02-05,0.3981,SC 14D9,target,0,,False,0.5,True,2016-05-20,1583,delisted_late,cash,True
+AYE-201102,2010-02-11,2010-02-11,0.1123,425,target,1,FE,True,0.505,True,2011-02-25,262,completed,stock,False
+SII-201008,2010-02-22,2010-02-19,0.1268,"425,DEFM14A","either,target",1,SLB,True,1.263,True,2010-08-27,132,completed,stock,False
+MIL-201007,2010-03-24,2010-02-22,0.2243,"DEFM14A,PREM14A",either,0,,False,2.643,True,2010-07-14,99,completed,cash,False
+CCE,2010-05-25,2010-02-25,0.3295,"425,DEFM14A,SC 13E3","either,target",1,,True,0.895,True,2016-05-27,1575,delisted_late,stock,False
+AIV,2010-09-14,2010-05-04,0.0633,S-4,target,1,,True,1.757,True,2026-12-03,4172,broken,stock,False
+PTV-201011,2010-08-30,2010-05-17,0.1859,"DEFM14A,PREM14A",either,0,,False,1.873,True,2010-11-16,128,completed,cash,False
+ATI,2010-11-17,2010-05-25,0.067,425,target,1,,True,1.288,True,2026-12-03,4157,broken,stock,False
+GENZ-201104,2010-09-07,2010-07-23,0.1489,"425,S-4,SC 14D9,SC TO-T",target,2,SNY,True,0.997,True,2011-04-08,180,completed,stock,False
+MFE-201102,2010-09-03,2010-08-19,0.5885,"DEFM14A,PREM14A",either,0,,False,0.058,True,2011-02-28,132,completed,cash,True
+LUV,2011-02-25,2010-09-27,0.0924,425,target,1,,True,0.862,True,2026-12-03,4071,broken,stock,False
+KG-201102,2010-10-22,2010-10-12,0.3901,"SC 14D9,SC TO-T",target,1,,False,0.057,True,2011-02-28,95,completed,cash,True
+MEE-201106,2011-01-31,2010-11-05,0.1041,425,target,1,,True,0.684,True,2011-06-01,142,completed,stock,False
+GAS-201112,2011-05-27,2010-12-02,0.0603,425,target,1,,True,1.687,True,2011-12-09,258,completed,stock,False
+DF,2011-06-16,2010-12-09,0.1246,S-4,target,41,,True,0.962,True,2018-03-27,1835,delisted_late,stock,False
+THC,2010-12-10,2010-12-10,0.5419,425,target,1,CYH,True,0.525,True,2026-12-03,4018,broken,stock,False
+MI-201107,2010-12-17,2010-12-17,0.181,"425,DEFM14A","either,target",1,BMO,True,0.175,True,2011-07-05,136,completed,stock,True
+NYX-201311,2011-02-15,2011-02-09,0.1433,"425,DEFM14A","either,target",4,NDAQ,True,0.875,True,2013-11-12,694,delisted_late,stock,False
+CEPH-201110,2011-05-27,2011-03-30,0.2786,"DEFM14A,PREM14A",either,0,,False,0.355,True,2011-10-13,137,completed,cash,True
+NSM-201109,2011-04-22,2011-04-05,0.7102,"DEFM14A,PREM14A",either,0,,False,0.11,True,2011-09-23,119,completed,cash,True
+EXPE,2011-07-27,2011-04-08,0.1333,S-4,target,1,TRIP,True,0.55,True,2026-12-03,3936,broken,stock,False
+CEG-201203,2011-04-28,2011-04-28,0.054,"425,DEFM14A","either,target",1,EXC,True,0.196,True,2012-03-12,219,completed,stock,True
+MHS-201203,2011-08-30,2011-07-21,0.1336,"425,DEFM14A","either,target",1,ESRX-201812,True,0.872,True,2012-03-30,175,completed,stock,False
+MMI-201205,2011-09-13,2011-08-15,0.5378,"DEFM14A,PREM14A",either,0,,False,0.086,True,2012-05-21,193,completed,cash,True
+GR-201207,2011-10-27,2011-09-19,0.1697,"DEFM14A,PREM14A",either,0,,False,0.9,True,2012-07-26,215,completed,cash,False
+EP-201205,2011-10-17,2011-10-17,0.2715,425,target,1,KMI,True,0.14,True,2012-05-24,152,completed,stock,True
+VMC,2011-12-22,2011-12-12,0.1731,SC 14D9,target,0,,False,0.339,True,2026-12-03,3765,broken,cash,True
+NVLS-201206,2011-12-15,2011-12-15,0.1595,425,target,1,LRCX,True,0.122,True,2012-06-04,116,completed,stock,True
+SUN-201210,2012-04-30,2012-04-30,0.2093,425,target,2,ET,True,0.834,True,2012-10-04,110,completed,stock,False
+PSX,2012-11-05,2012-05-09,0.0853,S-4,target,1,,True,0.65,True,2026-12-03,3663,broken,stock,False
+PPG,2012-11-14,2012-07-19,0.0714,425,target,1,,True,0.784,True,2026-12-03,3614,broken,stock,False
+S-202004,2012-10-15,2012-07-26,0.1764,"425,DEFM14A,SC 13E3","either,target",3,SFTBF,True,1.209,True,2020-03-31,1931,delisted_late,stock,False
+CVH-201305,2012-08-20,2012-08-20,0.2031,425,target,1,,True,0.204,True,2013-05-06,176,completed,stock,True
+HCBK-201510,2012-08-27,2012-08-27,0.1565,"425,DEFM14A","either,target",1,MTB,True,0.209,True,2015-10-30,799,delisted_late,stock,True
+FCX,2013-03-12,2012-09-07,0.0776,S-4,target,2,GULTU,True,0.741,True,2026-12-03,3579,broken,stock,False
+TMUS,2013-02-26,2012-10-02,0.1762,DEFM14A,either,0,,False,0.563,True,2026-12-03,3562,broken,cash,False
+LEN,2012-12-11,2012-10-03,0.0619,S-4,target,386,,True,0.835,True,2026-12-03,3561,broken,stock,False
+PNR,2013-03-11,2012-11-01,0.0652,S-4,target,1,,True,0.907,True,2026-12-03,3542,broken,stock,False
+TIE-201301,2012-11-20,2012-11-12,0.4248,SC TO-T,target,1,,False,0.209,True,2013-01-07,37,completed,cash,True
+DELL-201310,2013-03-29,2013-01-14,0.1303,"DEFM14A,PREM14A,SC 13E3","either,target",0,,False,1.047,True,2013-10-29,200,completed,cash,False
+LIFE-201402,2013-05-21,2013-04-15,0.1073,"DEFM14A,PREM14A",either,0,,False,0.054,True,2014-02-03,203,completed,cash,True
+MOLX-201312,2013-09-23,2013-09-09,0.3048,"DEFM14A,PREM14A",either,0,,False,0.13,True,2013-12-06,63,completed,cash,True
+AGN,2014-04-21,2013-10-29,0.0537,"425,DEFM14A,SC 14D9,SC TO-T","either,target",2,BHC,True,0.731,True,2020-05-08,1642,delisted_late,stock,False
+TWC-201605,2014-01-14,2013-11-22,0.0952,"425,DEFM14A","either,target",2,CMCSA,True,0.922,True,2016-05-17,623,delisted_late,stock,False
+LSI-201405,2014-01-22,2013-12-16,0.3759,"DEFM14A,PREM14A",either,0,,False,0.2,True,2014-05-06,96,completed,cash,True
+FRX-201406,2014-02-19,2014-02-18,0.2741,"425,DEFM14A","either,target",1,,True,0.598,True,2014-06-30,92,completed,stock,False
+AGN-201503,2014-04-21,2014-04-22,0.1468,"425,DEFM14A,SC 14D9,SC TO-T","either,target",2,BHC,True,0.467,True,2015-03-16,226,completed,stock,True
+POM-201603,2014-07-21,2014-04-30,0.1722,"DEFM14A,PREM14A",either,0,,False,0.3,True,2016-03-23,478,completed,cash,True
+DTV-201507,2014-05-19,2014-05-07,0.0739,"425,DEFM14A","either,target",1,T,True,0.888,True,2015-07-24,306,completed,stock,False
+IGT-201504,2014-07-16,2014-06-09,0.142,425,target,1,,True,1.356,True,2015-04-06,207,completed,stock,False
+COV-201501,2014-06-16,2014-06-16,0.2038,"425,DEFM14A","either,target",1,,True,1.0,True,2015-01-26,154,completed,stock,False
+TEG-201506,2014-06-23,2014-06-23,0.1216,"425,DEFM14A","either,target",1,WEC,True,0.234,True,2015-06-29,256,completed,stock,True
+KMI,2014-08-27,2014-08-11,0.0877,SC 13E3,target,0,,False,1.506,True,2026-12-03,3097,broken,cash,False
+MNST,2014-08-20,2014-08-15,0.305,425,target,2,KO,True,0.898,True,2026-12-03,3093,broken,stock,False
+SIAL-201511,2014-10-22,2014-09-22,0.3387,"DEFM14A,PREM14A",either,0,,False,0.719,True,2015-11-17,292,completed,cash,False
+CFN-201503,2014-10-06,2014-10-06,0.2304,"425,DEFM14A","either,target",1,BDX,True,0.292,True,2015-03-16,110,completed,stock,True
+BFH,2014-11-10,2014-10-16,0.0578,425,target,1,,True,0.791,True,2026-12-03,3050,broken,stock,False
+MAC,2015-03-09,2014-11-19,0.097,425,target,1,SPG,True,0.788,True,2026-12-03,3026,broken,stock,False
+HP,2015-06-25,2014-12-19,0.075,S-4,target,1,,True,0.842,True,2026-12-03,3005,broken,stock,False
+SJM,2015-06-30,2015-02-04,0.0618,S-4,target,2,,True,0.702,True,2026-12-03,2975,broken,stock,False
+HSP-201509,2015-02-27,2015-02-05,0.3404,"DEFM14A,PREM14A",either,0,,False,0.078,True,2015-09-02,145,completed,cash,True
+ALTR-201512,2015-07-21,2015-03-27,0.2814,"DEFM14A,PREM14A",either,0,,False,1.455,True,2015-12-24,189,completed,cash,False
+PRGO,2015-04-08,2015-04-08,0.1804,"425,SC 14D9,SC TO-T",target,1,,True,1.263,True,2026-12-03,2932,broken,stock,False
+PLL-201508,2015-06-05,2015-05-12,0.1979,"DEFM14A,PREM14A",either,0,,False,0.902,True,2015-08-28,76,completed,cash,False
+BRCM-201601,2015-05-28,2015-05-27,0.2076,"425,DEFM14A","either,target",1,,True,0.603,True,2016-01-29,171,completed,stock,False
+HUM,2015-07-06,2015-05-29,0.21,"425,DEFM14A,PREM14A","either,target",1,,True,1.539,True,2026-12-03,2896,broken,stock,False
+WMB,2015-06-22,2015-06-22,0.2525,"425,DEFM14A","either,target",2,ET,True,1.004,True,2026-12-03,2880,broken,stock,False
+CF,2015-08-06,2015-07-17,0.0978,425,target,1,,True,2.56,True,2026-12-03,2862,broken,stock,False
+SNDK-201605,2015-10-21,2015-07-23,0.1834,"425,DEFM14A","either,target",1,WDC,True,1.237,True,2016-05-11,202,completed,stock,False
+BXLT-201606,2015-08-04,2015-08-04,0.1211,"425,DEFM14A","either,target",1,,True,1.543,True,2016-06-02,209,completed,stock,False
+PCP-201601,2015-09-04,2015-08-10,0.181,"DEFM14A,PREM14A",either,0,,False,0.154,True,2016-01-29,119,completed,cash,True
+GAS-201606,2015-09-11,2015-08-24,0.3134,PREM14A,either,0,,False,0.554,True,2016-06-30,215,completed,cash,False
+CAM-201604,2015-08-26,2015-08-26,0.3649,"425,DEFM14A","either,target",1,SLB,True,0.142,True,2016-04-01,150,completed,stock,True
+TE-201606,2015-10-06,2015-09-08,0.2335,"DEFM14A,PREM14A",either,0,,False,0.191,True,2016-06-30,205,completed,cash,True
+KLAC,2015-10-21,2015-10-21,0.1951,"425,DEFM14A","either,target",1,LRCX,True,0.191,True,2026-12-03,2795,broken,stock,True
+SPGI,2015-10-30,2015-11-03,0.0561,S-4,target,1,,True,0.508,True,2026-12-03,2786,broken,stock,False
+NSC,2015-11-17,2015-11-09,0.1202,425,target,1,CP,True,0.878,True,2026-12-03,2782,broken,stock,False
+PCL-201602,2015-11-09,2015-11-09,0.1782,"425,DEFM14A","either,target",1,WY,True,0.274,True,2016-02-19,69,completed,stock,True
+ARG-201605,2015-12-08,2015-11-17,0.2942,"DEFM14A,PREM14A",either,0,,False,0.192,True,2016-05-20,127,completed,cash,True
+GMCR-201603,2015-12-24,2015-12-07,0.7232,"DEFM14A,PREM14A",either,0,,False,0.098,True,2016-03-02,58,completed,cash,True
+DOW-201708,2016-06-10,2015-12-09,0.13,DEFM14A,either,0,,False,1.067,True,2017-08-31,435,completed,cash,False
+CPGX-201606,2016-02-23,2015-12-09,0.0685,"DEFM14A,PREM14A,S-4","either,target",3,,True,0.921,True,2016-06-30,140,completed,stock,False
+RRC,2016-02-29,2016-01-21,0.1789,S-4,target,6,,True,1.126,True,2026-12-03,2733,broken,stock,False
+KSU,2016-06-17,2016-02-04,0.0589,S-4,target,10,,True,0.754,True,2021-12-13,1475,delisted_late,stock,False
+HPE,2016-09-07,2016-03-04,0.132,425,target,1,,True,0.721,True,2026-12-03,2703,broken,stock,False
+STJ-201701,2016-04-28,2016-04-28,0.2645,"425,DEFM14A","either,target",1,ABT,True,0.183,True,2017-01-04,173,completed,stock,True
+WFM-201708,2016-09-09,2016-05-05,0.0598,"DEFM14A,PREM14A,S-4","either,target",14,,True,0.88,True,2017-08-25,330,completed,stock,False
+MON-201806,2016-05-24,2016-05-12,0.0836,"DEFM14A,PREM14A,SC 14D9","either,target",0,,False,1.079,True,2018-06-06,520,delisted_late,cash,False
+DLTR,2016-06-02,2016-05-26,0.1275,S-4,target,65,FDO-201507,True,0.442,True,2026-12-03,2645,broken,stock,True
+SE-201702,2016-09-06,2016-09-06,0.1308,"425,DEFM14A","either,target",1,ENB,True,0.2,True,2017-02-24,118,completed,stock,True
+WDC,2016-12-22,2016-09-07,0.1211,S-4,target,4,,True,0.516,True,2026-12-03,2574,broken,stock,False
+TWX-201806,2016-10-24,2016-10-21,0.0778,"425,DEFM14A","either,target",1,T,True,1.01,True,2018-06-14,413,completed,stock,False
+RAI-201707,2016-10-21,2016-10-21,0.14,"425,DEFM14A,PREM14A,SC 13E3","either,target",1,BTI,True,0.484,True,2017-07-24,188,completed,stock,True
+LVLT-201710,2016-10-31,2016-10-27,0.1094,"425,DEFM14A,PREM14A","either,target",1,LUMN,True,1.798,True,2017-10-31,254,completed,stock,False
+FCX,2017-05-10,2016-11-23,0.0706,S-4,target,1,,True,0.788,True,2026-12-03,2519,broken,stock,False
+AIZ,2017-10-18,2017-05-03,0.0661,425,target,1,,True,0.774,True,2026-12-03,2410,broken,stock,False
+SNI-201803,2017-07-31,2017-07-19,0.143,"425,DEFM14A","either,target",1,DISCK,True,1.108,True,2018-03-06,158,completed,stock,False
+RRC,2017-08-09,2017-07-25,0.0656,S-4,target,8,,True,1.405,True,2026-12-03,2353,broken,stock,False
+COL-201811,2017-09-05,2017-08-07,0.0663,"425,DEFM14A","either,target",1,RTX,True,0.791,True,2018-11-26,329,completed,stock,False
+ROK,2017-11-16,2017-10-31,0.0714,425,target,1,EMR,True,2.227,True,2026-12-03,2284,broken,stock,False
+QCOM,2017-11-06,2017-11-03,0.1224,425,target,2,,True,1.003,True,2026-12-03,2281,broken,stock,False
+GGP-201808,2017-11-13,2017-11-07,0.1683,"425,DEFM14A,SC 13E3","either,target",1,BPYPM,True,1.32,True,2018-08-27,201,completed,stock,False
+HII,2018-05-04,2017-11-08,0.0783,S-4,target,26,,True,1.565,True,2026-12-03,2278,broken,stock,False
+VIAB,2018-03-02,2017-11-17,0.1062,S-4,target,1,,True,0.83,True,2019-12-04,513,delisted_late,stock,False
+SCG-201812,2018-01-04,2018-01-03,0.2248,"425,DEFM14A","either,target",1,D,True,1.022,True,2018-12-31,249,completed,stock,False
+KDP,2018-03-08,2018-01-29,0.2268,"DEFM14A,PREM14A,S-4","either,target",21,,True,0.857,True,2026-12-03,2224,broken,stock,False
+CSRA-201804,2018-03-05,2018-02-12,0.2969,"PREM14A,SC 14D9,SC TO-T","either,target",1,,False,0.118,True,2018-04-03,34,completed,cash,True
+CHK,2018-02-23,2018-02-22,0.215,S-4,target,29,,True,1.15,True,2024-10-04,1665,delisted_late,stock,False
+XL-201809,2018-04-16,2018-03-05,0.288,"DEFM14A,PREM14A",either,0,,False,0.102,True,2018-09-11,132,completed,cash,True
+GE,2018-05-21,2018-03-27,0.0584,425,target,1,WAB,True,0.911,True,2026-12-03,2184,broken,stock,False
+LEN,2018-04-27,2018-04-04,0.09,S-4,target,331,,True,0.996,True,2026-12-03,2179,broken,stock,False
+ANDV-201809,2018-04-30,2018-04-30,0.1376,"425,DEFM14A","either,target",1,MPC,True,0.178,True,2018-09-28,106,completed,stock,True
+NRG,2018-09-24,2018-05-03,0.0634,S-4,target,142,,True,1.006,True,2026-12-03,2158,broken,stock,False
+VLO,2018-11-09,2018-07-26,0.0708,SC 13E3,target,0,,False,0.925,True,2026-12-03,2100,broken,cash,False
+DISCK,2019-03-05,2018-09-12,0.0716,S-4,target,2,SNI-201803,True,0.807,True,2022-04-08,900,delisted_late,stock,False
+BBWI,2018-09-11,2018-09-14,0.0556,S-4,target,14,,True,0.84,True,2026-12-03,2065,broken,stock,False
+NEM,2019-02-21,2018-10-11,0.0823,"425,DEFM14A,PREM14A,S-4","either,target",2,B,True,0.979,True,2026-12-03,2046,broken,stock,False
+LLL,2018-10-15,2018-10-15,0.1336,"425,DEFM14A","either,target",1,LHX,True,0.33,True,2019-06-28,176,completed,stock,True
+RHT,2018-11-30,2018-10-29,0.4597,"DEFM14A,PREM14A",either,0,,False,0.226,True,2019-07-08,171,completed,cash,True
+QRVO,2019-05-01,2018-11-01,0.0541,S-4,target,6,,True,1.443,True,2026-10-02,1988,delisted_late,stock,False
+NFX-201902,2018-11-01,2018-11-01,0.147,425,target,1,,True,1.41,True,2019-02-13,69,completed,stock,False
+WTW,2019-03-05,2018-11-02,0.0693,425,target,1,AON,True,0.591,True,2026-12-03,2030,broken,stock,False
+CELG,2019-01-03,2019-01-03,0.2336,"425,DEFM14A","either,target",1,BMY,True,0.446,True,2019-11-20,223,completed,stock,True
+STI-201912,2019-02-07,2019-02-07,0.1106,425,target,1,TFC,True,0.144,True,2019-12-06,210,completed,stock,True
+COTY,2019-02-13,2019-02-08,0.3205,"SC 14D9,SC TO-T",target,1,,False,0.908,True,2026-12-03,1965,broken,cash,False
+WCG,2019-03-27,2019-03-27,0.1285,"425,DEFM14A","either,target",1,CNC,True,0.471,True,2020-01-23,208,completed,stock,True
+APC-201908,2019-04-12,2019-04-12,0.3111,"425,DEFM14A","either,target",2,OXY,True,1.199,True,2019-08-08,81,completed,stock,False
+DIS,2019-10-07,2019-04-12,0.1101,S-4,target,1,,True,1.432,True,2026-12-03,1921,broken,stock,False
+TIF,2019-12-18,2019-10-28,0.3099,"DEFM14A,PREM14A",either,0,,False,0.885,True,2021-01-06,300,completed,cash,False
+HPQ,2019-11-21,2019-11-06,0.0633,"425,SC 14D9,SC TO-T",target,1,XRX,True,0.596,True,2026-12-03,1777,broken,stock,False
+ALB,2020-06-10,2020-02-04,0.0948,S-4,target,1,,True,1.592,True,2026-12-03,1717,broken,stock,False
+ETFC,2020-02-20,2020-02-20,0.2248,"425,DEFM14A","either,target",1,MS,True,0.867,True,2020-10-01,156,completed,stock,False
+QRVO,2020-06-24,2020-02-28,0.0667,S-4,target,6,,True,3.956,True,2026-10-02,1657,delisted_late,stock,False
+AVGO,2020-06-26,2020-03-19,0.1555,S-4,target,2,BRCM-201601,True,1.038,True,2026-12-03,1686,broken,stock,False
+NBL,2020-07-20,2020-03-19,0.3009,"425,DEFM14A","either,target",1,CVX,True,0.854,True,2020-10-02,137,completed,stock,False
+AAP,2020-06-12,2020-03-23,0.0702,S-4,target,26,,True,1.204,True,2026-12-03,1684,broken,stock,False
+MXIM,2020-07-13,2020-07-13,0.0907,"425,DEFM14A","either,target",1,ADI,True,0.274,True,2021-08-25,283,completed,stock,True
+VAR,2020-08-28,2020-08-03,0.2127,"DEFM14A,PREM14A",either,0,,False,0.103,True,2021-04-14,175,completed,cash,True
+HII,2020-11-10,2020-09-11,0.069,S-4,target,30,,True,0.728,True,2026-12-03,1564,broken,stock,False
+GE,2021-02-12,2020-09-16,0.1119,S-4,target,1,,True,1.131,True,2026-12-03,1561,broken,stock,False
+XLNX,2020-10-27,2020-10-09,0.132,"425,DEFM14A","either,target",1,AMD,True,1.475,True,2022-02-11,338,completed,stock,False
+CXO,2020-10-19,2020-10-14,0.1107,"425,DEFM14A","either,target",1,COP,True,0.159,True,2021-01-15,64,completed,stock,True
+TMUS,2021-03-30,2020-11-06,0.0539,S-4,target,127,S-202004,True,0.718,True,2026-12-03,1524,broken,stock,False
+PBCT,2021-02-22,2020-11-09,0.2019,"425,DEFM14A","either,target",1,MTB,True,0.4,True,2022-04-01,351,completed,stock,True
+EXPE,2021-05-07,2020-11-09,0.229,S-4,target,34,,True,0.875,True,2026-12-03,1523,broken,stock,False
+FANG,2020-12-21,2020-11-09,0.2902,425,target,1,QEP,True,1.149,True,2026-12-03,1523,broken,stock,False
+CVX,2020-12-03,2020-11-09,0.0987,S-4,target,1,,True,1.853,True,2026-12-03,1523,broken,stock,False
+INFO-202203,2020-11-30,2020-11-30,0.079,"425,DEFM14A","either,target",1,SPGI,True,0.208,True,2022-02-25,312,completed,stock,True
+ALXN,2020-12-14,2020-12-14,0.2954,"425,DEFM14A","either,target",1,AZN,True,0.124,True,2021-07-20,149,completed,stock,True
+FLIR,2021-01-04,2021-01-04,0.2032,"425,DEFM14A","either,target",1,TDY,True,0.127,True,2021-05-13,90,completed,stock,True
+DISCK,2021-05-17,2021-01-06,0.0862,425,target,1,T,True,0.864,True,2022-04-08,317,completed,stock,False
+STX,2021-03-03,2021-01-27,0.1289,DEFM14A,either,0,,False,1.232,True,2026-12-03,1470,broken,cash,False
+KSU,2021-03-22,2021-03-22,0.1025,"425,DEFM14A","either,target",2,CNI,True,1.202,True,2021-12-13,185,completed,stock,False
+VTRS,2021-09-10,2021-05-10,0.0783,S-4,target,3,,True,0.591,True,2026-12-03,1399,broken,stock,False
+GEN,2021-09-17,2021-05-11,0.1143,"DEFM14A,PREM14A",either,0,,False,1.153,True,2026-12-03,1398,broken,cash,False
+CERN,2022-01-19,2021-12-17,0.1339,"SC 14D9,SC TO-T",target,1,,False,0.272,True,2022-06-07,117,completed,cash,True
+CTXS,2022-03-03,2021-12-21,0.1252,"DEFM14A,PREM14A",either,0,,False,1.233,True,2022-09-29,194,completed,cash,False
+ATVI,2022-02-18,2022-01-18,0.2729,"DEFM14A,PREM14A",either,0,,False,0.265,True,2023-10-12,436,completed,cash,True
+COP,2022-02-17,2022-01-25,0.0628,S-4,target,1,,True,0.801,True,2026-12-03,1219,broken,stock,False
+TMUS,2022-04-22,2022-02-03,0.1207,S-4,target,77,S-202004,True,0.837,True,2026-12-03,1212,broken,stock,False
+NXPI,2022-03-21,2022-03-08,0.0568,S-4,target,3,,True,0.906,True,2026-12-03,1190,broken,stock,False
+NLSN,2022-05-19,2022-03-14,0.3135,"DEFM14A,PREM14A",either,0,,False,2.223,True,2022-10-11,146,completed,cash,False
+TWTR,2022-05-17,2022-04-04,0.2577,"DEFM14A,PREM14A",either,0,,False,1.154,True,2022-10-27,143,completed,cash,False
+HII,2022-05-10,2022-04-14,0.0518,S-4,target,22,,True,0.831,True,2026-12-03,1163,broken,stock,False
+DRE,2022-05-10,2022-05-11,0.0899,"425,DEFM14A","either,target",2,PLD,True,0.585,True,2022-09-30,98,completed,stock,False
+UHS,2022-11-09,2022-10-26,0.1386,S-4,target,253,,True,1.127,True,2026-12-03,1029,broken,stock,False
+ABMD,2022-11-15,2022-11-01,0.5051,"SC 14D9,SC TO-T",target,1,,False,0.146,True,2022-12-21,35,completed,cash,True
+EFX,2022-12-20,2022-11-10,0.0771,425,target,1,,True,1.11,True,2026-12-03,1018,broken,stock,False
+SPGI,2023-01-13,2022-11-10,0.0528,S-4,target,1,,True,0.919,True,2026-12-03,1018,broken,stock,False
+NEM,2023-08-23,2023-03-13,0.0711,"DEFM14A,PREM14A,S-4","either,target",2,,True,0.945,True,2026-12-03,936,broken,stock,False
+JNJ,2023-07-20,2023-07-20,0.063,425,target,1,KVUE,True,1.598,True,2026-12-03,847,broken,stock,False
+PXD,2023-10-11,2023-10-06,0.0963,"425,DEFM14A","either,target",1,,True,1.126,True,2024-05-02,143,completed,stock,False
+DOC,2023-10-30,2023-11-02,0.0623,425,target,1,,True,1.863,True,2026-12-03,773,broken,stock,False
+CTLT,2024-04-03,2023-11-15,0.1109,"DEFM14A,PREM14A",either,0,,False,0.733,True,2024-12-17,273,completed,cash,False
+ANSS,2024-01-16,2023-12-22,0.1781,425,target,1,SNPS,True,1.146,True,2025-07-16,389,completed,stock,False
+JNPR,2024-02-07,2024-01-09,0.219,"DEFM14A,PREM14A",either,0,,False,0.42,True,2025-07-01,369,completed,cash,True
+IP,2024-08-23,2024-03-19,0.1069,"DEFM14A,PREM14A",either,0,,False,1.399,True,2026-12-03,680,broken,cash,False
+APTV,2024-10-15,2024-05-02,0.1022,"DEFM14A,PREM14A",either,0,,False,0.919,True,2026-12-03,649,broken,cash,False
+MRO,2024-05-29,2024-05-29,0.0886,"425,DEFM14A","either,target",1,COP,True,0.161,True,2024-11-21,123,completed,stock,True
+CHTR,2024-09-23,2024-07-26,0.157,425,target,1,,True,0.965,True,2026-12-03,591,broken,stock,False
+K,2024-09-11,2024-08-05,0.164,"DEFM14A,PREM14A",either,0,,False,1.304,True,2025-12-10,339,completed,cash,False
+COO,2025-02-07,2024-08-29,0.1183,PREM14A,either,0,,False,0.646,True,2026-12-03,567,broken,cash,False
+SW,2025-04-03,2024-10-30,0.1238,S-4,target,12,,True,1.008,True,2026-12-03,524,broken,stock,False
+COP,2025-05-08,2024-10-31,0.0709,S-4,target,1,,True,1.096,True,2026-12-03,523,broken,stock,False
+WBA,2025-04-14,2025-01-10,0.2839,"DEFM14A,PREM14A,SC 13E3","either,target",0,,False,0.919,True,2025-08-27,157,completed,cash,False
+TMUS,2025-05-20,2025-01-29,0.0645,S-4,target,57,S-202004,True,1.292,True,2026-12-03,464,broken,stock,False
+WM,2025-05-08,2025-01-30,0.0599,S-4,target,1,,True,0.744,True,2026-12-03,463,broken,stock,False
+BG,2025-07-10,2025-06-13,0.0616,S-4,target,1,,True,1.051,True,2026-12-03,370,broken,stock,False
+LEN,2025-10-27,2025-07-22,0.0831,425,target,1,MRP,True,0.777,True,2026-12-03,345,broken,stock,False
+KVUE,2025-11-03,2025-11-03,0.1228,"425,DEFM14A","either,target",1,KMB,True,0.31,True,2026-10-30,249,completed,stock,True
+DVN,2026-02-02,2025-12-17,0.0669,425,target,1,,True,1.334,True,2026-12-03,241,pending,stock,False
+SYY,2026-07-02,2026-01-27,0.1083,425,target,1,,True,0.858,True,2026-12-03,215,pending,stock,False
+AES,2026-05-04,2026-02-03,0.1019,"DEFM14A,PREM14A",either,0,,False,2.527,True,2026-12-01,208,pending,cash,False
+CMCSA,2026-07-30,2026-04-23,0.0784,S-4,target,2,,True,1.964,True,2026-12-03,155,pending,stock,False
+EBAY,2026-05-04,2026-05-04,0.0532,425,target,1,GME,True,0.957,True,2026-12-03,148,pending,stock,False
+LITE,2026-11-02,2026-05-11,0.1592,425,target,1,MRVL,True,0.68,True,2026-12-03,143,pending,stock,False
+D,2026-05-18,2026-05-18,0.0945,"425,DEFM14A","either,target",1,NEE,True,0.374,True,2026-12-03,138,pending,stock,True
+MDT,2026-09-14,2026-06-03,0.0592,425,target,1,MMED,True,1.645,True,2026-12-03,127,pending,stock,False
+TECH,2026-08-10,2026-06-25,0.1992,"DEFM14A,PREM14A",either,0,,False,0.089,True,2026-12-02,111,pending,cash,True
+SPGI,2026-07-09,2026-07-01,0.0715,S-4,target,1,,True,1.446,True,2026-12-03,108,pending,stock,False
+PTC,2026-11-03,2026-10-05,0.3315,"DEFM14A,PREM14A",either,0,,False,0.102,True,2026-12-03,42,pending,cash,True
