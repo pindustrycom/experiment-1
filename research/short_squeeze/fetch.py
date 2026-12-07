@@ -196,3 +196,4 @@ if __name__ == "__main__":
     cmd, out, *rest = sys.argv[1:]
     os.makedirs(out, exist_ok=True)
     {"si": si, "si_recent": si_recent, "shvol": shvol, "ftd": ftd, "ibd": ibd, "ib": ib, "px": px}[cmd](out, *rest)
+# resume 2026-12-07
