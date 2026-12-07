@@ -90,7 +90,7 @@ def shvol(out, year):
         if r is None:
             return None
         df = pd.read_csv(io.StringIO(r.text), sep="|", dtype={"Symbol": str}, quoting=3, on_bad_lines="skip")
-        df = df[pd.to_numeric(df["Date"], errors="coerce").notna()]
+        df = df[df["Date"].astype(str).str.fullmatch(r"20\d{6}")]
         return df[["Date", "Symbol", "ShortVolume", "ShortExemptVolume", "TotalVolume"]]
     frames = []
     with cf.ThreadPoolExecutor(8) as ex:
@@ -100,7 +100,7 @@ def shvol(out, year):
     if not frames:
         print("shvol none", year); return
     df = pd.concat(frames)
-    df["Date"] = pd.to_datetime(df["Date"].astype(int).astype(str))
+    df["Date"] = pd.to_datetime(df["Date"].astype(str), format="%Y%m%d")
     for c in ["ShortVolume", "ShortExemptVolume", "TotalVolume"]:
         df[c] = pd.to_numeric(df[c], errors="coerce").astype("float32")
     df.to_parquet(f"{out}/shvol_{year}.parquet", index=False)
