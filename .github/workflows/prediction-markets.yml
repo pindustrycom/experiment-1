@@ -1,0 +1,42 @@
+name: Prediction markets data (research)
+
+# Research only, paper only (research/prediction_markets). Fetches public, keyless benchmark data the research
+# sandbox cannot reach: FRED daily series, CBOT fed funds futures closes (Yahoo), and Polymarket finance/economics
+# markets with hourly price history. Results go to the prediction-markets-data release. Nothing is traded.
+
+on:
+  pull_request:
+    paths: ["research/prediction_markets/fetch_ci.py", ".github/workflows/prediction-markets.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prediction-markets-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [fred, zq, poly]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance
+      - name: Fetch
+        env:
+          PART: ${{ matrix.part }}
+        run: python research/prediction_markets/fetch_ci.py out && ls -la out
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view prediction-markets-data >/dev/null 2>&1 || gh release create prediction-markets-data --title "prediction-markets-data" --notes "Research data for research/prediction_markets (public FRED, Yahoo fed funds futures, Polymarket)." --prerelease
+          gh release upload prediction-markets-data out/* --clobber
