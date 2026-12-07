@@ -129,9 +129,12 @@ jobs:
           gh release upload "$CACHE_TAG" /tmp/lazy-cache.tar.gz --repo "$GITHUB_REPOSITORY" --clobber
           mkdir -p research/lazy_prices/data
           python3 - <<'EOF'
-          import glob, json, os, urllib.request
+          import glob, json, os, sys, urllib.request
+          from pathlib import Path
           import pandas as pd
-          rows = pd.concat([pd.read_csv(f) for f in sorted(glob.glob("/tmp/art/rows_*.csv"))], ignore_index=True)
+          sys.path.insert(0, "research/lazy_prices/collect")
+          from run import read_rows
+          rows = pd.concat([read_rows(Path(f)) for f in sorted(glob.glob("/tmp/art/rows_*.csv"))], ignore_index=True)
           rows = rows.drop_duplicates("accn").sort_values(["filed", "cik"])
           rows.to_csv("research/lazy_prices/data/similarity.csv.gz", index=False, float_format="%.5f")
           pd.read_csv("/tmp/art/ciks.csv").to_csv("research/lazy_prices/data/ciks.csv", index=False)

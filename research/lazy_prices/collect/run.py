@@ -23,6 +23,24 @@ import former
 
 log = logging.getLogger("lazy.run")
 SINCE = pd.Timestamp("2004-01-01")
+COLUMNS = ["cik", "form", "accn", "filed", "report", "words", "rf_words", "prev_accn", "prev_words", "cos", "jac", "sent_jac", "new_frac",
+           "rf_cos", "rf_jac", "rf_sent_jac", "rf_new_frac"]
+
+
+def read_rows(path: Path) -> pd.DataFrame:
+    """Rows file to a table. Early runs appended batches with only the columns that batch had (always a prefix of
+    COLUMNS, in order), so each line is read by its field count."""
+    import csv
+    recs = []
+    with path.open() as f:
+        for line in csv.reader(f):
+            if not line or line[0] == "cik":
+                continue
+            recs.append(dict(zip(COLUMNS, line, strict=False)))
+    df = pd.DataFrame(recs, columns=COLUMNS).replace("", None)
+    num = [c for c in COLUMNS if c not in ("form", "accn", "filed", "report", "prev_accn")]
+    df[num] = df[num].apply(pd.to_numeric, errors="coerce")
+    return df
 
 
 def load_iv(path: Path) -> pd.DataFrame:
@@ -81,7 +99,7 @@ def collect(iv: pd.DataFrame, out: Path, shard: int, n: int, workers: int = 8) -
             return 0
         with lock:
             if rows:
-                df = pd.DataFrame(rows)
+                df = pd.DataFrame(rows).reindex(columns=COLUMNS)
                 df.to_csv(rows_f, mode="a", header=not rows_f.exists(), index=False)
             with done_f.open("a") as f:
                 f.write(f"{c}\n")
