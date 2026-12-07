@@ -25,7 +25,7 @@ def load_sp500():
     p = pd.read_parquet(f"{DATA}/prices.parquet", columns=["date", "ticker", "adj_close"])
     p = p[p.date >= "2017-01-01"]
     P = p.pivot(index="date", columns="ticker", values="adj_close").sort_index()
-    P.index = pd.DatetimeIndex(P.index)
+    P.index = pd.DatetimeIndex(P.index).astype("datetime64[ns]")
     m = pd.read_parquet(f"{DATA}/membership_intervals.parquet")
     M = pd.DataFrame(False, index=P.index, columns=P.columns)
     for t, s, e in m[["ticker", "start", "end"]].itertuples(index=False):
@@ -43,7 +43,7 @@ def load_broad():
     p = p.drop_duplicates(["date", "ticker"])
     P = p.pivot(index="date", columns="ticker", values="close").sort_index()
     V = p.pivot(index="date", columns="ticker", values="volume").sort_index()
-    P.index = V.index = pd.DatetimeIndex(P.index)
+    P.index = V.index = pd.DatetimeIndex(P.index).astype("datetime64[ns]")
     return P, V
 
 

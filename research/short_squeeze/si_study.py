@@ -29,7 +29,7 @@ def deciles(x, q):
     return r
 
 
-def run(uni, P, U, si, spy):
+def run(uni, P, U, si, spy, DV=None):
     """P: prices (date x FINRA symbol), U: universe mask (same shape)."""
     idx = P.index
     sdates = si["dtc"].index[si["dtc"].index >= idx[0] + pd.Timedelta(days=40)]
@@ -44,8 +44,13 @@ def run(uni, P, U, si, spy):
     for f in form[:-1]:
         s = smap[f]
         u = U.loc[f]; names = u[u].index
-        dtc = si["dtc"].loc[s].reindex(names).dropna()
-        dtc = dtc[dtc > 0] if uni == "broad" else dtc
+        # FINRA floors daysToCover at 1.00, so rank the raw ratio short interest / average daily volume instead
+        dtc = (si["si"].loc[s] / si["adv"].loc[s]).reindex(names).replace([np.inf, -np.inf], np.nan).dropna()
+        if DV is not None:
+            # yfinance prices are split-adjusted, so a $5 filter on them lets reverse-split penny stocks in.
+            # $ volume is split-invariant; raw price ~ 20-day $ volume / FINRA's (unadjusted) average daily volume.
+            raw_px = (DV.loc[f].reindex(dtc.index) / si["adv"].loc[s].reindex(dtc.index))
+            dtc = dtc[raw_px >= 5]
         names = dtc.index
         nuni.append(len(names))
         if len(names) < 50:
@@ -114,7 +119,9 @@ def main(out="results"):
         dv = (BP * BV).rolling(20).mean()
         U = (BP >= 5) & (dv >= 2e6)
         U = U.drop(columns=[c for c in ["SPY", "RSP", "IWM", "IWC", "QQQ"] if c in U.columns])
-        r, s, B, bench = run("broad", BP[U.columns], U, si, spy.reindex(BP.index).ffill())
+        U = dv >= 2e6
+        U = U.drop(columns=[c for c in ["SPY", "RSP", "IWM", "IWC", "QQQ"] if c in U.columns])
+        r, s, B, bench = run("broad", BP[U.columns], U, si, spy.reindex(BP.index).ffill(), dv)
         rows += r; s.to_csv(f"{out}/si_broad_series.csv")
     df = pd.DataFrame(rows)
     df.to_csv(f"{out}/si_tests.csv", index=False)
