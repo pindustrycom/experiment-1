@@ -6,7 +6,7 @@ name: merger arbitrage data
 
 on:
   pull_request:
-    paths: ["research/merger_arb/fetch.py", ".github/workflows/merger-arb.yml"]
+    paths: ["research/merger_arb/fetch*.py", "research/merger_arb/*.csv", ".github/workflows/merger-arb.yml"]
   workflow_dispatch:
 
 permissions:
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     env:
       GH_TOKEN: ${{ github.token }}
       SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
@@ -28,9 +28,20 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install pandas numpy requests yfinance
-      - run: python research/merger_arb/fetch.py /tmp/out
+      - run: pip install pandas numpy requests yfinance lxml
+      - name: Round 1 (EDGAR index, funds), reused from the release when it is there
+        run: |
+          id=$(gh api repos/$GITHUB_REPOSITORY/releases/tags/merger-arb-data --jq '.assets[] | select(.name=="merger-arb-data.tar.gz") | .id' 2>/dev/null || true)
+          if [ -n "$id" ]; then mkdir -p /tmp/out && gh api -H "Accept: application/octet-stream" repos/$GITHUB_REPOSITORY/releases/assets/$id | tar xz -C /tmp/out
+          else python research/merger_arb/fetch.py /tmp/out; fi
+      - name: Round 2 (missing CIKs, deal partners from EDGAR full-text search, partner prices)
+        run: python research/merger_arb/fetch2.py /tmp/out /tmp/out2
+      - name: Save round 2
+        run: |
+          cd /tmp/out2 && ls -la && tar czf /tmp/merger-arb-partners.tar.gz .
+          gh release upload merger-arb-data -R "$GITHUB_REPOSITORY" /tmp/merger-arb-partners.tar.gz --clobber
       - name: Save to release
+        if: false
         run: |
           cd /tmp/out && ls -la
           tar czf /tmp/merger-arb-data.tar.gz .
