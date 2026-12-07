@@ -8,7 +8,8 @@ name: Lazy prices (10-K / 10-Q changes)
 # Nothing is deployed and nothing is traded.
 
 on:
-  pull_request:
+  push:   # not pull_request: its path filter looks at the whole PR, so every backtest commit would restart the downloads
+    branches-ignore: [main]
     paths: ["research/lazy_prices/collect/**", ".github/workflows/lazy-prices.yml"]
   workflow_dispatch:
 
@@ -16,7 +17,7 @@ permissions:
   contents: write   # cache release and the data commit on the PR branch
 
 concurrency:
-  group: lazy-prices-${{ github.ref }}
+  group: lazy-prices
   cancel-in-progress: true
 
 env:
@@ -111,11 +112,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
+          ref: ${{ github.ref_name }}
       - uses: actions/download-artifact@v4
         with:
           path: /tmp/art
           merge-multiple: true
+      - run: pip install pandas
       - name: Merge shards, add SPY, cache and commit
         run: |
           set -e
@@ -145,4 +147,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add research/lazy_prices/data
           git commit -m "Lazy prices: SEC similarity table and SPY prices (workflow run ${{ github.run_id }})" || exit 0
-          git pull --rebase origin "${{ github.head_ref || github.ref_name }}" && git push
+          git pull --rebase origin "${{ github.ref_name }}" && git push
