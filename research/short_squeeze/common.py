@@ -47,6 +47,13 @@ def load_broad():
     return P, V
 
 
+FUNDS = (r"(?i)\bETF|\bETN|Exchange.Traded|\bFunds?\b|Fd\b|Series Tr|\bTru$|\bTr\b|Trust Tru|Daily Ta|\b[23]X\b|Inverse|"
+         r"Leveraged|iShares|SPDR|Invesco|Vanguard|ProShares|Direxion|Global X|WisdomTree|VanEck|Schwab Str|Defiance|"
+         r"GraniteShares|Roundhill|YieldMax|Tidal|Amplify|Pacer|BetaBuilders|Innovator|First Trust|Investment Managers|"
+         r"Listed Funds|AdvisorShares|Angel Oak|Neuberger|Nuveen|Eaton Vance|PIMCO|Calamos|Cohen & Steers|abrdn|"
+         r"Acquisition|Acquisiti|Equity Partners|Merger Corp|SPAC|Warrant|\bUnits?\b|Rights|Preferred|Pfd|%|Notes|Debent")
+
+
 def load_si():
     d = pd.read_parquet(f"{DATA}/finra_si.parquet")
     if os.path.exists(f"{DATA}/finra_si_recent.parquet"):
@@ -54,7 +61,9 @@ def load_si():
         if len(r):
             r = r[d.columns.intersection(r.columns)]
             d = pd.concat([d, r[~r.settlementDate.isin(d.settlementDate.unique())]])
-    d = d[d.marketClassCode.isin(["NYSE", "NNM", "SC", "AMEX", "BZX", "IEX", "ARCA"])]
+    d = d[d.marketClassCode.isin(["NYSE", "NNM", "SC", "AMEX", "IEX"])]   # ARCA / BZX listings are almost all ETFs
+    # FINRA truncates names at 30 characters; drop funds, ETFs, leveraged products and SPACs by name
+    d = d[~d.issueName.fillna("").str.contains(FUNDS, regex=True)]
     d["settlementDate"] = pd.to_datetime(d.settlementDate)
     for c in ["currentShortPositionQuantity", "previousShortPositionQuantity", "averageDailyVolumeQuantity", "daysToCoverQuantity"]:
         d[c] = pd.to_numeric(d[c], errors="coerce")
@@ -100,11 +109,17 @@ def book(R, sel, cost, prev=None):
         r = R.loc[d, names].dropna() if names else pd.Series(dtype=float)
         cur = set(names)
         if not cur:
-            out[d] = (0.0, 0, 0.0); last = cur; continue
+            out[d] = (0.0, 0, 0.0, 0.0, 0.0); last = cur; continue
         turn = 1.0 if not last else 1 - len(cur & last) / max(len(cur), 1)
-        out[d] = (r.mean() - 2 * cost * turn if len(r) else 0.0, len(cur), turn)
+        g = r.mean() if len(r) else 0.0
+        out[d] = (g - 2 * cost * turn, len(cur), turn, g, 2 * cost * turn)
         last = cur
-    return pd.DataFrame(out, index=["ret", "n", "turn"]).T
+    return pd.DataFrame(out, index=["ret", "n", "turn", "gross", "cost"]).T
+
+
+def ls(lo, hi):
+    """Long lo, short hi: gross spread minus the trading costs of both legs."""
+    return (lo.gross - hi.gross) - (lo.cost + hi.cost)
 
 
 def summarize(name, uni, ex, per_year, extra=None):

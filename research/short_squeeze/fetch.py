@@ -136,9 +136,12 @@ def ftd(out):
 def ibd(out, tick_file):
     ticks = [t.strip() for t in open(tick_file) if t.strip()]
     rows = []
+    stop = time.time() + 25 * 60   # hard budget: whatever is fetched in 25 minutes
     def one(t):
-        r = get(f"https://www.iborrowdesk.com/api/ticker/{t}", tries=3)
-        time.sleep(0.5)
+        if time.time() > stop:
+            return t, None
+        r = get(f"https://www.iborrowdesk.com/api/ticker/{t}", tries=1, timeout=15)
+        time.sleep(0.2)
         if r is None:
             return t, None
         try:
@@ -148,7 +151,7 @@ def ibd(out, tick_file):
                 return t, json.loads(gzip.decompress(r.content))
             except Exception:
                 return t, None
-    with cf.ThreadPoolExecutor(3) as ex:
+    with cf.ThreadPoolExecutor(6) as ex:
         for t, js in ex.map(one, ticks):
             if not js:
                 continue

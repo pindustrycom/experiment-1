@@ -18,7 +18,7 @@ Books (equal weight):
 """
 import json, sys
 import numpy as np, pandas as pd
-from common import (COST, bdays_after, book, hold_returns, holm, load_broad, load_si, load_sp500, summarize)
+from common import (COST, ls, ls, bdays_after, book, hold_returns, holm, load_broad, load_si, load_sp500, summarize)
 
 BORROW = {"sp500": 0.01, "broad": 0.08}   # annual borrow on the high-DTC short leg; broad figure checked vs IBKR fees in borrow_study.py
 PER_YEAR = 24
@@ -29,7 +29,7 @@ def deciles(x, q):
     return r
 
 
-def run(uni, P, U, si, spy, DV=None):
+def run(uni, P, U, si, spy, DV=None, DV120=None):
     """P: prices (date x FINRA symbol), U: universe mask (same shape)."""
     idx = P.index
     sdates = si["dtc"].index[si["dtc"].index >= idx[0] + pd.Timedelta(days=40)]
@@ -51,6 +51,9 @@ def run(uni, P, U, si, spy, DV=None):
             # $ volume is split-invariant; raw price ~ 20-day $ volume / FINRA's (unadjusted) average daily volume.
             raw_px = (DV.loc[f].reindex(dtc.index) / si["adv"].loc[s].reindex(dtc.index))
             dtc = dtc[raw_px >= 5]
+            # FINRA's ADV covers only the half-month, so a volume spike (pump, meme day) makes short interest look tiny.
+            # Use ~6 months of volume instead: shares/day ~ 120-day $ volume / raw price.
+            dtc = (si["si"].loc[s].reindex(dtc.index) * raw_px[dtc.index] / DV120.loc[f].reindex(dtc.index)).dropna()
         names = dtc.index
         nuni.append(len(names))
         if len(names) < 50:
@@ -70,8 +73,8 @@ def run(uni, P, U, si, spy, DV=None):
     B = {k: book(R, v, c) for k, v in sel.items()}
     rows, series = [], {}
     half = BORROW[uni] / PER_YEAR
-    ls = B["low"].ret - B["high"].ret - half
-    rows.append(summarize("low_minus_high_dtc", uni, ls, PER_YEAR, {"avg_names": int(B["high"].n.mean())})); series["low_minus_high_dtc"] = ls
+    lsr = ls(B["low"], B["high"]) - half
+    rows.append(summarize("low_minus_high_dtc", uni, lsr, PER_YEAR, {"avg_names": int(B["high"].n.mean())})); series["low_minus_high_dtc"] = lsr
     ex = B["avoid"].ret - B["all"].ret
     rows.append(summarize("avoid_high_dtc_vs_universe", uni, ex, PER_YEAR)); series["avoid_high_dtc"] = ex
     bench = spy_r.reindex(R.index) if spy_r is not None else B["all"].ret
@@ -83,12 +86,14 @@ def run(uni, P, U, si, spy, DV=None):
         ex = (b.ret - bench)[ok]
         rows.append(summarize(f"{nm}_vs_{bname}", uni, ex, PER_YEAR,
                               {"avg_names": round(b.n[ok].mean(), 1), "periods_invested_%": round(100 * ok.mean(), 1),
-                               "ann_return_%": round(100 * b.ret[ok].mean() * PER_YEAR, 2)}))
+                               "ann_return_%": round(100 * b.ret[ok].mean() * PER_YEAR, 2),
+                               "ann_gross_excess_%": round(100 * (b.gross - bench)[ok].mean() * PER_YEAR, 2),
+                               "ann_cost_%": round(100 * b.cost[ok].mean() * PER_YEAR, 2)}))
         series[nm] = ex
         # also vs the universe equal weight (size/beta neutral-ish comparison)
         ex2 = (b.ret - B["all"].ret)[ok]
         rows.append(summarize(f"{nm}_vs_universe", uni, ex2, PER_YEAR, {"avg_names": round(b.n[ok].mean(), 1)}))
-    ls2 = B["dsi_lo"].ret - B["dsi_hi"].ret
+    ls2 = ls(B["dsi_lo"], B["dsi_hi"])
     rows.append(summarize("si_fall_minus_si_rise", uni, ls2, PER_YEAR)); series["si_fall_minus_si_rise"] = ls2
     for r in rows:
         r["avg_universe"] = int(np.mean(nuni))
@@ -121,7 +126,7 @@ def main(out="results"):
         U = U.drop(columns=[c for c in ["SPY", "RSP", "IWM", "IWC", "QQQ"] if c in U.columns])
         U = dv >= 2e6
         U = U.drop(columns=[c for c in ["SPY", "RSP", "IWM", "IWC", "QQQ"] if c in U.columns])
-        r, s, B, bench = run("broad", BP[U.columns], U, si, spy.reindex(BP.index).ffill(), dv)
+        r, s, B, bench = run("broad", BP[U.columns], U, si, spy.reindex(BP.index).ffill(), dv, (BP * BV).rolling(120, min_periods=60).mean())
         rows += r; s.to_csv(f"{out}/si_broad_series.csv")
     df = pd.DataFrame(rows)
     df.to_csv(f"{out}/si_tests.csv", index=False)

@@ -9,7 +9,7 @@ All three are turned into a daily panel "what was known at the close of day d", 
 """
 import glob, os, re, sys
 import numpy as np, pandas as pd
-from common import COST, DATA, book, hold_returns, load_broad, load_sp500, summarize
+from common import COST, ls, DATA, bdays_after, book, hold_returns, load_broad, load_si, load_sp500, summarize
 
 BIG = ["SPY", "RSP", "IWM", "IWC", "QQQ"]
 
@@ -36,7 +36,12 @@ def universes():
         BP, BV = load_broad()
         spy = BP["SPY"].dropna()
         dv = (BP * BV).rolling(20).mean()
-        U = (BP >= 5) & (dv >= 2e6)
+        # split-safe raw price: $ volume / FINRA's unadjusted average daily volume (known 8 trading days after settlement);
+        # this also limits the universe to the non-fund names kept by load_si
+        adv = load_si()["adv"]
+        adv.index = bdays_after(adv.index, BP.index, 8)
+        adv = adv[~adv.index.duplicated(keep="last")].reindex(BP.index).ffill(limit=20).reindex(columns=BP.columns)
+        U = (dv >= 2e6) & ((dv / adv) >= 5)
         U = U.drop(columns=[c for c in BIG if c in U.columns])
         out["broad"] = (BP[U.columns], BV[U.columns], U)
     except Exception as e:
@@ -96,6 +101,8 @@ def fee_panel(cols, idx):
 
 def tests_for(name, uni, P, U, X, spy, dates, per_year, hi_rule):
     """X: feature panel aligned to P. hi_rule(xrow) -> boolean Series of 'high' names among the universe."""
+    X = X.reindex(index=P.index, columns=P.columns)
+    U = U.reindex(index=P.index, columns=P.columns).fillna(False).astype(bool)
     R = hold_returns(P, dates)
     r20 = P.ffill() / P.ffill().shift(20) - 1
     spy_r = (spy.reindex(P.index).ffill().loc[dates].shift(-1) / spy.reindex(P.index).ffill().loc[dates] - 1).reindex(R.index)
@@ -113,13 +120,15 @@ def tests_for(name, uni, P, U, X, spy, dates, per_year, hi_rule):
     B = {k: book(R, v, c) for k, v in sel.items()}
     ok = B["all"].n > 0
     rows = []
-    rows.append(summarize(f"{name}_low_minus_high", uni, (B["low"].ret - B["high"].ret)[ok], per_year,
+    rows.append(summarize(f"{name}_low_minus_high", uni, ls(B["low"], B["high"])[ok], per_year,
                           {"avg_names": round(B["high"].n[ok].mean(), 1), "avg_universe": int(B["all"].n[ok].mean())}))
     for k, nm in [("high", "high_long"), ("sq", "squeeze_long")]:
         okk = B[k].n > 0
         rows.append(summarize(f"{name}_{nm}_vs_SPY", uni, (B[k].ret - spy_r)[okk], per_year,
                               {"avg_names": round(B[k].n[okk].mean(), 1), "periods_invested_%": round(100 * okk[ok].mean(), 1),
-                               "ann_return_%": round(100 * B[k].ret[okk].mean() * per_year, 2)}))
+                               "ann_return_%": round(100 * B[k].ret[okk].mean() * per_year, 2),
+                               "ann_gross_excess_%": round(100 * (B[k].gross - spy_r)[okk].mean() * per_year, 2),
+                               "ann_cost_%": round(100 * B[k].cost[okk].mean() * per_year, 2)}))
         rows.append(summarize(f"{name}_{nm}_vs_universe", uni, (B[k].ret - B["all"].ret)[okk], per_year))
     return rows
 
