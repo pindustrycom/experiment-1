@@ -62,6 +62,26 @@ def si(out):
     print("si rows", len(df), "dates", df.settlementDate.nunique(), df.settlementDate.min(), df.settlementDate.max())
 
 
+def si_recent(out):
+    """Settlement dates newer than the CDN files, from the public FINRA Query API (no key)."""
+    url = "https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest"
+    rows, off = [], 0
+    while True:
+        body = {"limit": 5000, "offset": off,
+                "dateRangeFilters": [{"fieldName": "settlementDate", "startDate": "2026-08-20", "endDate": "2027-12-31"}]}
+        r = S.post(url, json=body, headers={"Accept": "application/json"}, timeout=90)
+        if r.status_code not in (200, 206):
+            print("api", r.status_code, r.text[:300]); break
+        js = r.json() if r.text.strip() else []
+        rows += js; off += len(js); print("api rows", off, flush=True)
+        if len(js) < 5000:
+            break
+        time.sleep(1)
+    df = pd.DataFrame(rows)
+    df.to_parquet(f"{out}/finra_si_recent.parquet", index=False)
+    print("recent", len(df), df.get("settlementDate", pd.Series(dtype=str)).unique())
+
+
 def shvol(out, year):
     year = int(year)
     ds = list(days(dt.date(year, 1, 1), min(dt.date(year, 12, 31), dt.date.today())))
@@ -175,4 +195,4 @@ def px(out, tick_file):
 if __name__ == "__main__":
     cmd, out, *rest = sys.argv[1:]
     os.makedirs(out, exist_ok=True)
-    {"si": si, "shvol": shvol, "ftd": ftd, "ibd": ibd, "ib": ib, "px": px}[cmd](out, *rest)
+    {"si": si, "si_recent": si_recent, "shvol": shvol, "ftd": ftd, "ibd": ibd, "ib": ib, "px": px}[cmd](out, *rest)

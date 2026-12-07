@@ -45,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: [si, ftd, ib, "shvol 2009", "shvol 2010", "shvol 2011", "shvol 2012", "shvol 2013", "shvol 2014", "shvol 2015",
+        job: [si, si_recent, ftd, ib, "shvol 2009", "shvol 2010", "shvol 2011", "shvol 2012", "shvol 2013", "shvol 2014", "shvol 2015",
               "shvol 2016", "shvol 2017", "shvol 2018", "shvol 2019", "shvol 2020", "shvol 2021", "shvol 2022",
               "shvol 2023", "shvol 2024", "shvol 2025", "shvol 2026"]
     steps:
@@ -55,7 +55,7 @@ jobs:
       - id: c
         run: |
           set -- ${{ matrix.job }}
-          case $1 in si) n=finra_si.parquet;; ftd) n=sec_ftd.parquet;; shvol) n=shvol_$2.parquet;; *) n=none;; esac
+          case $1 in si) n=finra_si.parquet;; si_recent) n=finra_si_recent.parquet;; ftd) n=sec_ftd.parquet;; shvol) n=shvol_$2.parquet;; *) n=none;; esac
           if [[ ",${{ needs.setup.outputs.have }}," == *",$n,"* ]]; then echo skip=1 >> $GITHUB_OUTPUT; fi
       - if: steps.c.outputs.skip != '1'
         run: |
