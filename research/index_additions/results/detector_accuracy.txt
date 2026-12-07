@@ -1,0 +1,4 @@
+volume detector vs S&P release dates (2022+), error in sessions:
+       n  exact  within1  median
+kind                            
+add   71  0.577    0.634     0.0
