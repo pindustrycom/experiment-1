@@ -20,7 +20,7 @@ import json, sys
 import numpy as np, pandas as pd
 from common import (COST, ls, ls, bdays_after, book, hold_returns, holm, load_broad, load_si, load_sp500, summarize)
 
-BORROW = {"sp500": 0.01, "broad": 0.08}   # annual borrow on the high-DTC short leg; broad figure checked vs IBKR fees in borrow_study.py
+BORROW = {"sp500": 0.004, "broad": 0.022}   # annual borrow on the high-DTC short leg: IBKR 2026-12-07 mean fee, top decile (borrow_snapshot.py)
 PER_YEAR = 24
 
 
@@ -74,7 +74,8 @@ def run(uni, P, U, si, spy, DV=None, DV120=None):
     rows, series = [], {}
     half = BORROW[uni] / PER_YEAR
     lsr = ls(B["low"], B["high"]) - half
-    rows.append(summarize("low_minus_high_dtc", uni, lsr, PER_YEAR, {"avg_names": int(B["high"].n.mean())})); series["low_minus_high_dtc"] = lsr
+    rows.append(summarize("low_minus_high_dtc", uni, lsr, PER_YEAR, {"avg_names": int(B["high"].n.mean()),
+                "ann_gross_excess_%": round(100 * (B["low"].gross - B["high"].gross).mean() * PER_YEAR, 2)})); series["low_minus_high_dtc"] = lsr
     ex = B["avoid"].ret - B["all"].ret
     rows.append(summarize("avoid_high_dtc_vs_universe", uni, ex, PER_YEAR)); series["avoid_high_dtc"] = ex
     bench = spy_r.reindex(R.index) if spy_r is not None else B["all"].ret
@@ -94,7 +95,8 @@ def run(uni, P, U, si, spy, DV=None, DV120=None):
         ex2 = (b.ret - B["all"].ret)[ok]
         rows.append(summarize(f"{nm}_vs_universe", uni, ex2, PER_YEAR, {"avg_names": round(b.n[ok].mean(), 1)}))
     ls2 = ls(B["dsi_lo"], B["dsi_hi"])
-    rows.append(summarize("si_fall_minus_si_rise", uni, ls2, PER_YEAR)); series["si_fall_minus_si_rise"] = ls2
+    rows.append(summarize("si_fall_minus_si_rise", uni, ls2, PER_YEAR,
+                {"ann_gross_excess_%": round(100 * (B["dsi_lo"].gross - B["dsi_hi"].gross).mean() * PER_YEAR, 2)})); series["si_fall_minus_si_rise"] = ls2
     for r in rows:
         r["avg_universe"] = int(np.mean(nuni))
     return rows, pd.DataFrame(series), B, bench

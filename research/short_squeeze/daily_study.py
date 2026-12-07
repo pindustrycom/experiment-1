@@ -121,7 +121,8 @@ def tests_for(name, uni, P, U, X, spy, dates, per_year, hi_rule):
     ok = B["all"].n > 0
     rows = []
     rows.append(summarize(f"{name}_low_minus_high", uni, ls(B["low"], B["high"])[ok], per_year,
-                          {"avg_names": round(B["high"].n[ok].mean(), 1), "avg_universe": int(B["all"].n[ok].mean())}))
+                          {"avg_names": round(B["high"].n[ok].mean(), 1), "avg_universe": int(B["all"].n[ok].mean()),
+                           "ann_gross_excess_%": round(100 * (B["low"].gross - B["high"].gross)[ok].mean() * per_year, 2)}))
     for k, nm in [("high", "high_long"), ("sq", "squeeze_long")]:
         okk = B[k].n > 0
         rows.append(summarize(f"{name}_{nm}_vs_SPY", uni, (B[k].ret - spy_r)[okk], per_year,
@@ -152,7 +153,7 @@ def main(out="results"):
             rows += tests_for("ftd", uni, P, U, ft.fillna(0), spy, d, 52,
                               lambda x: (x.rank(pct=True) > 0.9) & (x > 0.01))
         fee, av = fee_panel(P.columns, idx)
-        if fee is not None and fee.notna().sum().sum() > 1000:
+        if fee is not None and fee.notna().any().sum() >= 200:   # iBorrowDesk gave 18 tickers x 1 year: too thin, skipped
             d = weekly_dates(idx, fee.dropna(how="all").index.min() + pd.Timedelta(days=30))
             rows += tests_for("borrow_fee", uni, P, U & fee.notna(), fee, spy, d, 52, lambda x: x >= 10)
             fee.stack().describe(percentiles=[.5, .75, .9, .95, .99]).to_csv(f"{out}/fee_distribution_{uni}.csv")

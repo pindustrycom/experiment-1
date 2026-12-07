@@ -40,7 +40,7 @@ def load_broad():
     fs = sorted(glob.glob(f"{DATA}/px_px*.parquet"))
     p = pd.concat([pd.read_parquet(f) for f in fs])
     p["ticker"] = p.ticker.str.replace("-", "", regex=False)
-    p = p.drop_duplicates(["date", "ticker"])
+    p = p.dropna(subset=["close"]).drop_duplicates(["date", "ticker"])
     P = p.pivot(index="date", columns="ticker", values="close").sort_index()
     V = p.pivot(index="date", columns="ticker", values="volume").sort_index()
     P.index = V.index = pd.DatetimeIndex(P.index).astype("datetime64[ns]")
