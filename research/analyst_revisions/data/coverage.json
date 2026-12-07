@@ -1,0 +1,79 @@
+{
+ "labels": 836,
+ "earnings_labels": 676,
+ "earnings_rows": 55908,
+ "yahoo_labels_with_data": 652,
+ "yahoo_rows": 205143,
+ "yahoo_errors": 0,
+ "yahoo_columns": [
+  "label",
+  "GradeDate",
+  "Firm",
+  "ToGrade",
+  "FromGrade",
+  "Action",
+  "priceTargetAction",
+  "currentPriceTarget",
+  "priorPriceTarget"
+ ],
+ "yahoo_by_year": {
+  "2011": 4,
+  "2012": 6764,
+  "2013": 7304,
+  "2014": 7361,
+  "2015": 7316,
+  "2016": 7865,
+  "2017": 5455,
+  "2018": 9079,
+  "2019": 8697,
+  "2020": 15895,
+  "2021": 12873,
+  "2022": 18125,
+  "2023": 22148,
+  "2024": 24786,
+  "2025": 25667,
+  "2026": 25804
+ },
+ "pt_by_year": {
+  "2011": 2,
+  "2012": 6100,
+  "2013": 5931,
+  "2014": 6373,
+  "2015": 5902,
+  "2016": 5169,
+  "2017": 3504,
+  "2018": 7324,
+  "2019": 7354,
+  "2020": 14961,
+  "2021": 12322,
+  "2022": 17520,
+  "2023": 21590,
+  "2024": 24116,
+  "2025": 25144,
+  "2026": 25431
+ },
+ "finnhub_probe": {
+  "stock/eps-estimate": {
+   "status": 403,
+   "sample": "{'error': \"You don't have access to this resource.\"}"
+  },
+  "stock/upgrade-downgrade": {
+   "status": 403,
+   "sample": "{'error': \"You don't have access to this resource.\"}"
+  },
+  "stock/price-target": {
+   "status": 403,
+   "sample": "{'error': \"You don't have access to this resource.\"}"
+  },
+  "stock/revenue-estimate": {
+   "status": 403,
+   "sample": "{'error': \"You don't have access to this resource.\"}"
+  }
+ },
+ "finnhub_rec_rows": 2634,
+ "finnhub_rec_periods": [
+  "2021-11-01",
+  "2026-12-01",
+  55
+ ]
+}
