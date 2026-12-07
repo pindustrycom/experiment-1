@@ -14,7 +14,6 @@ Writes to OUT_DIR:
 from __future__ import annotations
 
 import gzip
-import io
 import os
 import re
 import sys

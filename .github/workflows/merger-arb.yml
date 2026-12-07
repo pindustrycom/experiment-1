@@ -1,12 +1,12 @@
 name: merger arbitrage data
 
 # Research only, paper only (research/merger_arb): EDGAR merger filings 2009-2026, SEC's ticker file, Yahoo prices of
-# real merger arbitrage funds/ETFs, SPY, the T-bill rate and acquirers. Saved to the "merger-arb-data" release.
+# real merger arbitrage funds/ETFs, SPY, the T-bill rate, and (round 2) deal partners from EDGAR full-text search. Saved to the "merger-arb-data" release.
 # The analysis itself runs offline from that release. Nothing is traded or deployed.
 
 on:
   pull_request:
-    paths: ["research/merger_arb/fetch*.py", "research/merger_arb/*.csv", ".github/workflows/merger-arb.yml"]
+    paths: ["research/merger_arb/fetch*.py", "research/merger_arb/ciks.csv", "research/merger_arb/need_cik.csv", ".github/workflows/merger-arb.yml"]
   workflow_dispatch:
 
 permissions:
@@ -33,17 +33,15 @@ jobs:
         run: |
           id=$(gh api repos/$GITHUB_REPOSITORY/releases/tags/merger-arb-data --jq '.assets[] | select(.name=="merger-arb-data.tar.gz") | .id' 2>/dev/null || true)
           if [ -n "$id" ]; then mkdir -p /tmp/out && gh api -H "Accept: application/octet-stream" repos/$GITHUB_REPOSITORY/releases/assets/$id | tar xz -C /tmp/out
-          else python research/merger_arb/fetch.py /tmp/out; fi
+          else
+            python research/merger_arb/fetch.py /tmp/out
+            (cd /tmp/out && tar czf /tmp/merger-arb-data.tar.gz .)
+            gh release view merger-arb-data -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create merger-arb-data -R "$GITHUB_REPOSITORY" --title "Merger arbitrage study (research data)" --notes "EDGAR merger filings, deal partners, fund/ETF and partner prices for research/merger_arb. Paper research only."
+            gh release upload merger-arb-data -R "$GITHUB_REPOSITORY" /tmp/merger-arb-data.tar.gz --clobber
+          fi
       - name: Round 2 (missing CIKs, deal partners from EDGAR full-text search, partner prices)
         run: python research/merger_arb/fetch2.py /tmp/out /tmp/out2
       - name: Save round 2
         run: |
           cd /tmp/out2 && ls -la && tar czf /tmp/merger-arb-partners.tar.gz .
           gh release upload merger-arb-data -R "$GITHUB_REPOSITORY" /tmp/merger-arb-partners.tar.gz --clobber
-      - name: Save to release
-        if: false
-        run: |
-          cd /tmp/out && ls -la
-          tar czf /tmp/merger-arb-data.tar.gz .
-          gh release view merger-arb-data -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create merger-arb-data -R "$GITHUB_REPOSITORY" --title "Merger arbitrage study (research data)" --notes "EDGAR merger filings, fund/ETF prices and acquirer prices for research/merger_arb. Paper research only."
-          gh release upload merger-arb-data -R "$GITHUB_REPOSITORY" /tmp/merger-arb-data.tar.gz --clobber
