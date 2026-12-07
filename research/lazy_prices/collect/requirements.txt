@@ -1,0 +1,7 @@
+numpy
+pandas
+pyarrow
+lxml
+requests
+pytest
+ruff
