@@ -353,3 +353,39 @@ always, -3.1 gated), 3-day realized-vol breach (-3.0 / -3.2), 2x loss stop (-2.3
 daily quotes, and it runs about 1 point a month optimistic. The edge has shrunk to near zero in 2026. A paper pot
 is now reasonable. The real-quote rerun (`daily_entries.py` with the `deribit-chains` release) is still the final check
 once about 3 months exist.
+
+# Round 8 (Dec 29): first look on the real daily chains
+
+`real_daily.py` reruns the gated short call wing (OTM calls 1.0-1.6 F, sold at the real bid, band-0.1 hourly hedge,
+Deribit fees, sell only when ATM IV^2 > the rough-vol 30-day forecast) on the 59 daily Deribit snapshots collected
+from 2026-10-30 to 2026-12-28 (55 usable entries), and compares it with round 7's rebuilt-chain version on the same
+days and with selling every day. Results: `results/real_daily.json`, per-entry table `results/real_daily_trades.csv`.
+
+    python real_daily.py DATA_DIR CHAINS_DIR SV_DIR OUT_DIR
+
+Notes on the inputs: the collector's snapshots drifted from 00:10 to 01:00-21:30 UTC (GitHub cron lag), so each entry
+starts at its snapshot's hour. Deribit has switched off its public DVOL history endpoint, so for the rebuilt version
+DVOL after Oct 30 is a proxy (30-day ATM IV from each snapshot x 1.06, the median DVOL/ATM ratio on 67 first-of-month
+chains; on Oct 30 proxy 41.4 vs DVOL 42.0). The rough-vol gate is the 2026 walk-forward fold (fitted on data before
+2026), extended to Dec 28. 37 entries have expired (settled at Deribit's delivery price); 18 are still open and are
+marked at the Dec 28 snapshot (bought back at ask, also at mid).
+
+| P&L per entry, strike units | real, gated | real, always | rebuilt, gated | rebuilt, always |
+|---|---|---|---|---|
+| 37 expired, mean over all entries | -0.080 (15 sold) | -0.287 | -0.062 (11 sold) | -0.418 |
+| 37 expired, mean when sold | -0.197, 3/15 won | -0.287, 3/37 won | -0.209 | -0.418 |
+| all 55 (open marked at ask) | -0.056 (33 sold) | -0.195 | -0.036 (29 sold) | -0.276 |
+| capital, ladder (1/30 per entry) | -0.5% | -1.6% | -0.2% | -2.2% |
+
+Round 7 backtest for comparison: +0.122 per entry gated, +0.171 always (2021-26). Only about 3% of 55-entry windows
+in that backtest were as bad as the live gated result (worst -0.108).
+
+Why: BTC fell from ~77k to ~46k (Nov 1 to Dec 6). The calls expired nearly worthless (+0.8 strike units from the
+options leg), but the hedge is long BTC and lost more (-0.95 to -1.3): realized vol over the expired trades was 69-77%
+against 39-59% implied. The gate did its job (it stayed off through the quiet-IV first half of November and cut the
+loss per entry from -0.29 to -0.08) but it was not enough. Entries since Dec 10 (IV 59-73%) are roughly flat so far.
+The rebuilt version tracks the real one (corr 0.76 expired, 0.81 all) and gives the same verdict; the gates agree on
+85% of days.
+
+The sample is two months, about two independent 30-day blocks, and one regime (a crash), so this says little about
+the long-run edge either way. The full real-quote test stays due ~2027-02-01, when the December entries have expired.
