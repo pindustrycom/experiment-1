@@ -389,3 +389,46 @@ The rebuilt version tracks the real one (corr 0.76 expired, 0.81 all) and gives 
 
 The sample is two months, about two independent 30-day blocks, and one regime (a crash), so this says little about
 the long-run edge either way. The full real-quote test stays due ~2027-02-01, when the December entries have expired.
+
+# Round 9 (Dec 29): two Natenberg ideas we had not tested
+
+`natenberg.py` (results `results/natenberg.json`, `natenberg_calendars.csv`, `natenberg_real_daily.csv`; the 2021-26
+rebuilt daily table is not committed, 2,009 rows, rerun to get it). Joaquin uploaded a chapter summary of Natenberg's
+*Option Volatility & Pricing* and asked to test the ideas we had skipped.
+
+    python natenberg.py DATA_DIR CHAINS_DIR SV_DIR OUT_DIR
+
+**1. The buy side (ch.11, ch.20): buy vol when implied is below our forecast.** Same gate as rounds 4-8, reversed:
+buy at the ask, band-hedge, hold 30 days. Strike units per entry (30-day-block t):
+
+| rule | rebuilt daily 2021-04 to 2026-09 (2,009 entries) | real chains, 37 expired |
+|---|---|---|
+| sell call wing when IV^2 > forecast (round 7) | +0.122 (t 5.7) | -0.080 (3 of 15 won) |
+| buy call wing when IV^2 < forecast | **-0.170 (t -5.8)** | +0.122 (19 of 22 won) |
+| buy ATM straddle when IV^2 < forecast | **-0.131 (t -4.1)** | +0.206 (22 of 22 won) |
+| buy ATM straddle every day | -0.301 (t -8.0) | +0.325 |
+| sell when on + buy when off (wing / straddle) | -0.048 / -0.033 (t -1.2 / -0.8) | +0.042 / +0.033 |
+
+Buying vol loses in every year but 2021 and 2024 (straddle). The gate does pick the cheaper days to buy (realized
+vol beat implied on 41% of gate-off days vs 25% of gate-on days), but implied still beats realized most of the time,
+and the spread is paid twice. The real-chain wins are one episode: the gate was off through the calm first half of
+November, just before BTC fell 40%. Don't read it as an edge.
+
+**2. Calendar spreads from forward vol (ch.11, ch.20).** Long one ~90-day ATM straddle, short a vega-neutral amount
+(~1.8x) of ~28-day straddles, delta-hedged; near leg settled at delivery, far leg sold at the next snapshot's bid. The
+rule goes long the calendar when forward vol (between the two expiries) minus near IV is below its expanding median,
+short when above. % of spot per far straddle:
+
+| | 59 monthly real chains 2021-26 | 39 real daily entries Oct-Dec 2026 |
+|---|---|---|
+| long calendar always | -2.17 (t -3.0), 25% won | -1.89 (t -3.1) |
+| short calendar always | -2.06 (t -2.7) | -0.37 (t -0.6) |
+| forward-vol rule | **-3.03 (t -3.8)**, 24% won | -0.26 (t -0.4) |
+| rank corr, slope vs long-calendar P&L | +0.08 | -0.43 |
+
+Both directions lose about 2% of spot per round trip: that is the cost of crossing four option spreads, fees and
+hedging, and the forward-vol signal adds nothing (corr 0.08) to pay for it. Not adopted.
+
+Fixed on the way: `fetch_options.delivery()` stepped its offset by 1,000 while Deribit returns 300 rows a page, so
+`delivery.csv` held only every third block of settlement prices (the code then fell back to the Binance close, a small
+difference for rounds 3-7). Round 8's results are unchanged (its expiries were all in the first block).

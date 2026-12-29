@@ -64,7 +64,7 @@ def delivery() -> pd.DataFrame:
         js = requests.get("https://www.deribit.com/api/v2/public/get_delivery_prices",
                           params={"index_name": "btc_usd", "offset": off, "count": 1000}, timeout=60).json()["result"]
         rows += js["data"]
-        off += 1000
+        off += len(js["data"])                  # the API returns at most 300 per page whatever count says
         if off >= js["records_total"] or not js["data"]:
             break
     return pd.DataFrame(rows)

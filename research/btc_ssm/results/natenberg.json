@@ -1,0 +1,268 @@
+{
+ "buy_side_rebuilt_2021_26": {
+  "entries": 2009,
+  "share_gate_on": 0.4673967147834744,
+  "wing_short_when_on (round 7)": {
+   "mean_per_entry": 0.12188320614730029,
+   "t_blocks": 5.692752772052214,
+   "blocks": 67,
+   "traded": 939,
+   "mean_when_traded": 0.2607703526623283,
+   "by_year": {
+    "2021": 0.2952,
+    "2022": 0.1051,
+    "2023": 0.0245,
+    "2024": 0.2284,
+    "2025": 0.0659,
+    "2026": 0.032
+   }
+  },
+  "wing_long_when_off": {
+   "mean_per_entry": -0.16998414685177637,
+   "t_blocks": -5.780657634747623,
+   "blocks": 67,
+   "traded": 1070,
+   "mean_when_traded": -0.31915715049085863,
+   "by_year": {
+    "2021": 0.0055,
+    "2022": -0.1553,
+    "2023": -0.3978,
+    "2024": -0.0673,
+    "2025": -0.2242,
+    "2026": -0.127
+   }
+  },
+  "wing_long_always": {
+   "mean_per_entry": -0.3691651555654221,
+   "t_blocks": -11.546076941687582,
+   "blocks": 67,
+   "traded": 2009,
+   "mean_when_traded": -0.3691651555654221,
+   "by_year": {
+    "2021": -0.4011,
+    "2022": -0.3071,
+    "2023": -0.4319,
+    "2024": -0.4526,
+    "2025": -0.3725,
+    "2026": -0.2198
+   }
+  },
+  "straddle_long_when_off": {
+   "mean_per_entry": -0.13142377850699757,
+   "t_blocks": -4.057217940870437,
+   "blocks": 67,
+   "traded": 1070,
+   "mean_when_traded": -0.24675735609397947,
+   "by_year": {
+    "2021": 0.0173,
+    "2022": -0.193,
+    "2023": -0.2479,
+    "2024": 0.0089,
+    "2025": -0.1818,
+    "2026": -0.1639
+   }
+  },
+  "straddle_long_always": {
+   "mean_per_entry": -0.3011981266982944,
+   "t_blocks": -8.03770220061431,
+   "blocks": 67,
+   "traded": 2009,
+   "mean_when_traded": -0.3011981266982944,
+   "by_year": {
+    "2021": -0.3551,
+    "2022": -0.3867,
+    "2023": -0.2794,
+    "2024": -0.2984,
+    "2025": -0.2524,
+    "2026": -0.2307
+   }
+  },
+  "straddle_short_when_on": {
+   "mean_per_entry": 0.09848533517781739,
+   "t_blocks": 4.0532998864861485,
+   "blocks": 67,
+   "traded": 939,
+   "mean_when_traded": 0.2107103710034453,
+   "by_year": {
+    "2021": 0.26,
+    "2022": 0.1535,
+    "2023": 0.0241,
+    "2024": 0.1798,
+    "2025": -0.0165,
+    "2026": 0.0064
+   }
+  },
+  "wing_both_sides": {
+   "mean_per_entry": -0.048100940704476104,
+   "t_blocks": -1.2078759303701623,
+   "blocks": 67,
+   "traded": 2009,
+   "mean_when_traded": -0.048100940704476104,
+   "by_year": {
+    "2021": 0.3007,
+    "2022": -0.0502,
+    "2023": -0.3733,
+    "2024": 0.1611,
+    "2025": -0.1583,
+    "2026": -0.095
+   }
+  },
+  "straddle_both_sides": {
+   "mean_per_entry": -0.03293844332918017,
+   "t_blocks": -0.7886153267481858,
+   "blocks": 67,
+   "traded": 2009,
+   "mean_when_traded": -0.03293844332918017,
+   "by_year": {
+    "2021": 0.2773,
+    "2022": -0.0396,
+    "2023": -0.2238,
+    "2024": 0.1888,
+    "2025": -0.1983,
+    "2026": -0.1575
+   }
+  },
+  "gate_off_share_rv_above_iv": 0.4130841121495327,
+  "gate_on_share_rv_above_iv": 0.24813631522896698
+ },
+ "buy_side_real_chains": {
+  "expired": {
+   "entries": 37,
+   "gate_off": 22,
+   "wing_short_when_on": {
+    "mean_per_entry": -0.07983294068317463,
+    "traded": 15,
+    "mean_when_traded": -0.1969212536851641,
+    "won": 3
+   },
+   "wing_long_when_off": {
+    "mean_per_entry": 0.12169466288813392,
+    "traded": 22,
+    "mean_when_traded": 0.20466829667549796,
+    "won": 19
+   },
+   "straddle_long_when_off": {
+    "mean_per_entry": 0.2064996816717227,
+    "traded": 22,
+    "mean_when_traded": 0.34729491917517,
+    "won": 22
+   },
+   "straddle_long_always": {
+    "mean_per_entry": 0.3248115847618956,
+    "traded": 37,
+    "mean_when_traded": 0.3248115847618956,
+    "won": 34
+   },
+   "wing_both_sides": {
+    "mean_per_entry": 0.04186172220495926,
+    "traded": 37,
+    "mean_when_traded": 0.04186172220495926,
+    "won": 22
+   },
+   "straddle_both_sides": {
+    "mean_per_entry": 0.032822111455252524,
+    "traded": 37,
+    "mean_when_traded": 0.032822111455252524,
+    "won": 25
+   }
+  },
+  "all_open_marked": {
+   "entries": 55,
+   "gate_off": 22,
+   "wing_short_when_on": {
+    "mean_per_entry": -0.056060380274340196,
+    "traded": 33,
+    "mean_when_traded": -0.09343396712390034,
+    "won": 10
+   },
+   "wing_long_when_off": {
+    "mean_per_entry": 0.08186731867019918,
+    "traded": 22,
+    "mean_when_traded": 0.20466829667549796,
+    "won": 19
+   },
+   "straddle_long_when_off": {
+    "mean_per_entry": 0.13891796767006798,
+    "traded": 22,
+    "mean_when_traded": 0.34729491917517,
+    "won": 22
+   },
+   "straddle_long_always": {
+    "mean_per_entry": 0.14849917545355806,
+    "traded": 55,
+    "mean_when_traded": 0.14849917545355806,
+    "won": 35
+   },
+   "wing_both_sides": {
+    "mean_per_entry": 0.02580693839585897,
+    "traded": 55,
+    "mean_when_traded": 0.02580693839585897,
+    "won": 29
+   },
+   "straddle_both_sides": {
+    "mean_per_entry": 0.04924933721524789,
+    "traded": 55,
+    "mean_when_traded": 0.04924933721524789,
+    "won": 38
+   }
+  }
+ },
+ "calendar_monthly_2021_26": {
+  "entries": 59,
+  "first": "2021-04-01",
+  "last": "2026-09-01",
+  "long_cal": {
+   "mean_pct_spot": -2.169789065973107,
+   "t": -2.9744239418665672,
+   "n": 59,
+   "hit": 0.2542372881355932
+  },
+  "short_cal": {
+   "mean_pct_spot": -2.05609354444382,
+   "t": -2.749960258775387,
+   "n": 59,
+   "hit": 0.3389830508474576
+  },
+  "rule": {
+   "mean_pct_spot": -3.026286476560731,
+   "t": -3.7572964871114505,
+   "n": 58,
+   "hit": 0.2413793103448276
+  },
+  "long_cal_by_slope_tercile": {
+   "low_fwd": -3.9463,
+   "mid": -1.4215,
+   "high_fwd": -1.1042
+  },
+  "corr_slope_vs_long_cal": 0.0751022793687902
+ },
+ "calendar_real_daily": {
+  "entries": 39,
+  "first": "2026-10-30",
+  "last": "2026-12-09",
+  "long_cal": {
+   "mean_pct_spot": -1.8883592453638953,
+   "t": -3.1094764301019637,
+   "n": 39,
+   "hit": 0.2564102564102564
+  },
+  "short_cal": {
+   "mean_pct_spot": -0.36832308451403106,
+   "t": -0.5721886816116857,
+   "n": 39,
+   "hit": 0.6410256410256411
+  },
+  "rule": {
+   "mean_pct_spot": -0.25977121016632415,
+   "t": -0.43331010873606246,
+   "n": 38,
+   "hit": 0.5263157894736842
+  },
+  "long_cal_by_slope_tercile": {
+   "low_fwd": -0.0409,
+   "mid": -2.2834,
+   "high_fwd": -3.3407
+  },
+  "corr_slope_vs_long_cal": -0.43097165991902836
+ }
+}
