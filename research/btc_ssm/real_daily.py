@@ -32,11 +32,11 @@ import sys
 
 import numpy as np
 import pandas as pd
+from scipy.stats import norm
 
 import daily_entries as de
 import run
 import vrp_variants as vv
-from scipy.stats import norm
 from vrp_trade import bs, delivery_prices, load_chain
 
 FEE, DLV_FEE, FEE_CAP, HEDGE_BP, BAND = vv.FEE, vv.DLV_FEE, vv.FEE_CAP, vv.HEDGE_BP, 0.10
@@ -124,8 +124,8 @@ def real_entries(d, c, dlv, fr, t_end):
         if b is None:
             continue
         K, kind, w, sig = b.strike_price.to_numpy(), b.type.to_numpy(), b.w.to_numpy(), b.mark_iv.to_numpy() / 100
-        common = dict(S0=S0, T=T, K=K, kind=kind, w=w, sig=sig, sig_atm=sig_atm, bid_usd=b.bid_price_usd.to_numpy(),
-                      ask_usd=b.ask_price_usd.to_numpy(), idx=idx, exp=exp)
+        common = {"S0": S0, "T": T, "K": K, "kind": kind, "w": w, "sig": sig, "sig_atm": sig_atm, "bid_usd": b.bid_price_usd.to_numpy(),
+                      "ask_usd": b.ask_price_usd.to_numpy(), "idx": idx, "exp": exp}
         gate = sig_atm ** 2 > float(fr.asof(t0.normalize()))
         row = {"entry": t0, "expiry": exp, "S0": S0, "atm_iv": sig_atm, "rough_vol": float(np.sqrt(fr.asof(t0.normalize()))),
                "gate": gate, "n_legs": len(b), "days": T * 365}
@@ -229,8 +229,8 @@ def rebuilt_entries(d, c_real, fr, t_end, t_last):
         K, iv = cl["m"] * S0, sig_atm * cl["ivr"]
         kind = np.array(["call"] * len(K))
         mid = bs(S0, K, T, iv, kind)[0]
-        common = dict(S0=S0, T=T, K=K, kind=kind, w=cl["w"], sig=iv, sig_atm=sig_atm, bid_usd=mid * (1 - cl["half"]),
-                      ask_usd=mid * (1 + cl["half"]), idx=S0, exp=exp)
+        common = {"S0": S0, "T": T, "K": K, "kind": kind, "w": cl["w"], "sig": iv, "sig_atm": sig_atm, "bid_usd": mid * (1 - cl["half"]),
+                      "ask_usd": mid * (1 + cl["half"]), "idx": S0, "exp": exp}
         row = {"day": day, "atm_iv_rebuilt": sig_atm, "gate_rebuilt": sig_atm ** 2 > float(fr.asof(day))}
         if exp <= t_end:
             times, path = path_between(d, day, exp)
@@ -256,7 +256,7 @@ def rebuilt_entries(d, c_real, fr, t_end, t_last):
 def summary(x, on):
     x, on = np.asarray(x, float), np.asarray(on, bool)
     v = x * on
-    out = {"entries": int(len(x)), "sold": int(on.sum()), "mean_per_entry": float(v.mean()),
+    out = {"entries": len(x), "sold": int(on.sum()), "mean_per_entry": float(v.mean()),
            "mean_when_sold": float(x[on].mean()) if on.any() else None,
            "hit_rate_when_sold": float((x[on] > 0).mean()) if on.any() else None,
            "worst": float(x[on].min()) if on.any() else None, "best": float(x[on].max()) if on.any() else None}
