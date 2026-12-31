@@ -460,3 +460,22 @@ real daily entries), strike units per entry:
 - Call-spread cap: the tail calls cost more (bought at the ask) than the rare rallies through 1.6 F they insure; it
   removes most of the edge and does not help in the crash (the loss is the hedge, not the calls).
 - Merton deltas: no better than Black-Scholes deltas; slightly worse tails.
+
+# Round 11 (Dec 31): the jump gate on Deribit's free trade history
+
+`python trade_history.py DATA_DIR CHAINS_DIR SV_DIR TRADES_DIR OUT_DIR`. history.deribit.com keeps every BTC option
+trade only from 2024-11-21 (older requests return nothing): 9.6M trades, ~7k a day. Each day at 08:00 UTC, the
+expiry nearest 30 days, a quadratic smile fitted to the past 24 h of OTM trade IVs, the expiry's traded strikes
+1.0-1.6 F, bid/ask from round 7's spread calibration, settled at Deribit's delivery price. 716 entries,
+2024-11-21 to 2026-12-07. Check vs the real daily chains (38 common days): ATM IV corr 0.99 (trades 1.4 pts higher),
+wing premium corr 0.77, median ratio 1.02.
+
+| rule | per entry | t (30d blocks, 24) | traded | won | worst |
+|---|---|---|---|---|---|
+| always sell | +0.019 | 0.3 | 716 | 55% | -2.79 |
+| base gate (IV² > rough forecast) | +0.046 | 1.6 | 327 | 64% | -1.01 |
+| jump gate (bid > Merton value) | **+0.060** | **2.2** | 319 | 69% | -1.01 |
+
+Jump minus base: t 2.3. Random gates of the same size never reach either t (0/2000). Most of the gain is what
+the gates skip: 2026 Q3 (always -0.36 per entry, gates on 3-6% of days) and Q4 (-0.25, on 19-27%). Per half-year the
+jump gate is never worse than the base gate. Premium is thinner than 2021-24 (round 7 +0.12 on the rebuilt book).
