@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import cluc, copy, copy_data, crypto, data, live, news, rules, site, stops, straddle
+from . import callwing, cluc, copy, copy_data, crypto, data, live, news, rules, site, stops, straddle
 
 
 def closed(px: pd.DataFrame, now: pd.Timestamp | None = None) -> pd.DataFrame:
@@ -77,7 +77,19 @@ def run(data_dir: Path, state_f: Path, out: Path, fetch: bool = True) -> dict:
     except Exception as ex:  # noqa: BLE001 - the other pots still trade
         rep["straddle_flags"] = f"failed: {type(ex).__name__}: {str(ex)[:300]}"
     cluc_eq = cluc.load_equity(data_dir)          # cluc-5m.yml's freqtrade equity (strategies.yml copies it in)
-    rep["step"] = live.step(state, px, d, members, earnings, insiders, cp, btc, bars=bars, straddle_in=straddle_in, cluc_eq=cluc_eq)
+    callwing_in = None
+    if fetch:
+        try:
+            rep["btc_1h"] = callwing.update_hourly(data_dir)
+            market = callwing.fetch_market()
+            sig = callwing.signals(callwing.load_hourly(data_dir))
+            callwing_in = {"market": market, "signals": sig}
+            rep["callwing"] = {"deribit_options": len(market["chain"]) if market else 0,
+                               "f30_vol": round(float(sig["f30"]) ** 0.5, 4) if sig.get("f30") else None, "jumps": sig.get("jp")}
+        except Exception as ex:  # noqa: BLE001 - the other pots still trade
+            rep["callwing"] = f"failed: {type(ex).__name__}: {str(ex)[:300]}"
+    rep["step"] = live.step(state, px, d, members, earnings, insiders, cp, btc, bars=bars, straddle_in=straddle_in, cluc_eq=cluc_eq,
+                            callwing_in=callwing_in)
     rep["what_moved"] = {str(x.date()): stops.explain(state, px, x) for x in px.index[-2:]}
     if os.environ.get("STOP_BACKTEST"):       # pull requests: how the stop levels would have done since 2019
         try:
