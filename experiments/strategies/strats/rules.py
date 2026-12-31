@@ -65,6 +65,10 @@ STRATEGIES = {
                        "straddles, but where the day's headlines (read by Claude Haiku before the close) lean one way it holds "
                        "2 options on that side and 1 on the other (2 calls + 1 put on good news, 1 call + 2 puts on bad). "
                        "Tests whether news, which told 8% rises from falls about 60% of the time since 2019, pays. See straddle.py."),
+    "btc_callwing": ("BTC call wing, jump gate", SHORT_TERM, "Each close, sells a strip of out-of-the-money Bitcoin calls on "
+                     "Deribit (strikes 1.0-1.6x, about 30 days out) at the bid, but only when the premium is above the calls' "
+                     "value in a jump-diffusion model (Merton) fitted to BTC's past 3 years; delta-hedged with BTC and held to "
+                     "expiry. Backtest on real Deribit trades 2024-26: t 2.2. About a month of tranches open at once. See callwing.py."),
 }
 
 

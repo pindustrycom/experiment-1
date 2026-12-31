@@ -97,7 +97,7 @@ def test_replay_and_site(tmp_path):
     out = site.write(tmp_path, st, rp, {})
     assert out["sessions"] == 1
     head = (tmp_path / "data" / "daily.csv").read_text().splitlines()[0]
-    assert head == "date,trend,pead,insider,best_ideas,conviction,pelosi,reversal,reversal_stop,btc_donchian,btc_donchian_vol,cluc_basket,straddle8,straddle8_news"
+    assert head == "date,trend,pead,insider,best_ideas,conviction,pelosi,reversal,reversal_stop,btc_donchian,btc_donchian_vol,cluc_basket,straddle8,straddle8_news,btc_callwing"
     s = json.loads((tmp_path / "data" / "summary.json").read_text())
     assert s["strategies"]["pead"]["category"] == rules.LONG_TERM and "cash" in s["strategies"]["pead"]["position"]
     page = (tmp_path / "index.html").read_text()
@@ -512,3 +512,39 @@ def test_cluc_mark_uses_only_captures_up_to_the_close():
     cluc.step(rows, rows[-1], eq, pd.Timestamp("2026-10-20"), "2026-10-20")
     assert rows[1]["ret"] == pytest.approx(eq.at[pd.Timestamp("2026-10-20 20:00"), "equity"] / 1000 - 1)
 
+
+
+def _cw_market(S, now, iv=0.5, bid_mult=1.0):
+    from strats import callwing
+    exp = (now + pd.Timedelta(days=30)).normalize() + pd.Timedelta(hours=8)
+    ks = np.arange(0.9, 1.75, 0.05) * S
+    T = (exp - now) / pd.Timedelta(days=365)
+    px = callwing.black(S, ks, T, iv)[0] / S
+    ch = pd.DataFrame({"instrument_name": [f"BTC-X-{k:.0f}-C" for k in ks], "exp": exp, "K": ks, "type": "call",
+                       "bid_price": px * 0.95 * bid_mult, "ask_price": px * 1.05 * bid_mult, "mark_price": px * bid_mult,
+                       "mark_iv": iv * 100, "underlying_price": S})
+    return {"chain": ch, "index": S, "deliveries": {}, "time": now}
+
+
+def test_callwing_gate_sizes_and_settles():
+    from strats import callwing
+    sig = {"f30": 0.30 ** 2, "jp": {"lam": 18.0, "muJ": 0.0, "sJ": 0.06}}
+    rows = []
+    now = pd.Timestamp("2027-01-04 21:40")
+    callwing.step(rows, None, now.normalize(), "2027-01-04", _cw_market(50000, now, iv=0.6), sig)   # IV 60% vs forecast 30%: sells
+    r0 = rows[-1]
+    assert r0["entry"]["sell"] and len(r0["tranches"]) == 1
+    assert r0["hedge_btc"] > 0 and abs(r0["value"] - 1000) < 20          # sold at the bid, marked at the ask: a small loss
+    # gate off when the calls are cheap against the forecast
+    rows2 = []
+    callwing.step(rows2, None, now.normalize(), "2027-01-04", _cw_market(50000, now, iv=0.2), sig)
+    assert not rows2[-1]["entry"]["sell"] and not rows2[-1]["tranches"]
+    # expiry: BTC unchanged, calls expire worthless; the premium is kept
+    later = now + pd.Timedelta(days=31)
+    m = _cw_market(50000, later, iv=0.6, bid_mult=0.0)
+    m["deliveries"] = {r0["tranches"][0]["expiry"][:10]: 50000.0}
+    callwing.step(rows, r0, later.normalize(), "2027-02-04", m, None)
+    r1 = rows[-1]
+    assert not r1["tranches"] and len(r1["closed"]) == 1 and r1["closed"][0]["paid"] == 0
+    assert r1["value"] > 1000 and r1["hedge_btc"] == 0
+    assert "In cash" in callwing.position_text(r1)

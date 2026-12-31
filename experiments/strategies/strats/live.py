@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import cluc, copy, crypto, rules, stops, straddle
+from . import callwing, cluc, copy, crypto, rules, stops, straddle
 
 COST = 0.0001          # 1 bp of the traded amount, each side
 REPLAY_FROM = "2019-01-01"
@@ -27,7 +27,7 @@ EVENT_FRESH_DAYS = 7   # an earnings beat older than this when first seen is not
 # Every pot forms its first book at this close, the last one before the paper portfolios' start (experiments/hub/portfolio.py
 # START, 2026-10-19, when Exp1 began), so all pots are compared over the same days. A pot added later is replayed from here.
 ORIGIN = "2026-10-16"
-FORWARD_ONLY = set(straddle.KEYS)   # no history to replay (no free option price history): starts at its first live close
+FORWARD_ONLY = set(straddle.KEYS) | set(callwing.KEYS)   # no free option quote history: starts at its first live close
 
 
 def _last(rows: list[dict]) -> dict | None:
@@ -36,7 +36,8 @@ def _last(rows: list[dict]) -> dict | None:
 
 def step(state: dict, px: pd.DataFrame, d: pd.Timestamp, members: list[str], earnings: pd.DataFrame, insiders: pd.DataFrame,
          cp: dict | None = None, btc: pd.DataFrame | None = None, origin: str = ORIGIN,
-         bars: dict[str, pd.DataFrame] | None = None, straddle_in: dict | None = None, cluc_eq: pd.DataFrame | None = None) -> dict:
+         bars: dict[str, pd.DataFrame] | None = None, straddle_in: dict | None = None, cluc_eq: pd.DataFrame | None = None,
+         callwing_in: dict | None = None) -> dict:
     """Move every pot to the close of d. Safe to repeat: a pot already at d is left alone. A pot that does not reach back to
     the origin close (a new pot, or one added after the first) is first rebuilt from there, session by session, with only
     what was known at each close; those rows are marked as replayed (except FORWARD_ONLY pots). bars: the day's
@@ -54,7 +55,7 @@ def step(state: dict, px: pd.DataFrame, d: pd.Timestamp, members: list[str], ear
         if key not in FORWARD_ONLY and o is not None and (not rows or rows[0]["date"] > o.strftime("%Y-%m-%d")):
             if (done := catch_up(state, key, px, after, members, earnings, insiders, cp, btc, bars, cluc_eq)):
                 rep[f"{key}_replayed"] = done
-        rep[key] = step_pot(state, key, px, d, ds, members, earnings, insiders, cp, btc, bars, straddle_in, cluc_eq)
+        rep[key] = step_pot(state, key, px, d, ds, members, earnings, insiders, cp, btc, bars, straddle_in, cluc_eq, callwing_in)
     state["seen"]["pead"] = state["seen"]["pead"][-3000:]
     firsts = [r[0]["date"] for r in pots.values() if r]
     if firsts:
@@ -81,7 +82,7 @@ def catch_up(state: dict, key: str, px: pd.DataFrame, sessions: pd.DatetimeIndex
 
 def step_pot(state: dict, key: str, px: pd.DataFrame, d: pd.Timestamp, ds: str, members: list[str], earnings: pd.DataFrame,
              insiders: pd.DataFrame, cp: dict | None, btc: pd.DataFrame | None, bars: dict | None = None,
-             straddle_in: dict | None = None, cluc_eq: pd.DataFrame | None = None) -> str:
+             straddle_in: dict | None = None, cluc_eq: pd.DataFrame | None = None, callwing_in: dict | None = None) -> str:
     """Move one pot to the close of d."""
     pots, events, seen = state["pots"], state["events"], state["seen"]
     rows = pots.setdefault(key, [])
@@ -95,6 +96,12 @@ def step_pot(state: dict, key: str, px: pd.DataFrame, d: pd.Timestamp, ds: str, 
         return out
     if key in cluc.KEYS:
         out = cluc.step(rows, last, cluc_eq, d, ds)
+        if not rows:
+            pots.pop(key, None)
+        return out
+    if key in callwing.KEYS:
+        ci = callwing_in or {}
+        out = callwing.step(rows, last, d, ds, ci.get("market"), ci.get("signals"))
         if not rows:
             pots.pop(key, None)
         return out

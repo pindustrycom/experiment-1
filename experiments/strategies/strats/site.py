@@ -10,7 +10,7 @@ import html
 import json
 from pathlib import Path
 
-from . import cluc, crypto, rules, straddle
+from . import callwing, cluc, crypto, rules, straddle
 
 e = html.escape
 CSS = """
@@ -38,6 +38,8 @@ def position_text(key: str, row: dict | None, events: dict) -> str:
         return cluc.position_text(row)
     if key in straddle.KEYS:
         return straddle.position_text(row)
+    if key in callwing.KEYS:
+        return callwing.position_text(row)
     if not row:
         return "No positions yet: the first book is formed after the next close."
     w = row["w"]
@@ -156,6 +158,19 @@ def _straddle_log(rows: list[dict]) -> str:
             'ask after the close, sold at the bid the next close (Cboe delayed quotes); a leg with no bid counts at its exercise value.</p>')
 
 
+def _callwing_log(rows: list[dict]) -> str:
+    done = [c for r in rows for c in r.get("closed", []) if "paid" in c]
+    days = [r for r in rows if r.get("entry")]
+    sold = sum(1 for r in days if r["entry"].get("sell"))
+    head = (f'<p class="small">{len(days)} closes checked, calls sold on {sold}; {len(done)} tranches settled.</p>')
+    if not done:
+        return head + '<p class="small muted">Tranches settle about 30 days after they are sold, at Deribit\'s delivery price.</p>'
+    body = "".join(f'<tr><td>{e(c["entry"])}</td><td>{e(c["expiry"][:10])}</td><td>{c["premium"]:,.2f}</td><td>{c["paid"]:,.2f}</td>'
+                   f'<td>{c["hedge_pnl"]:+,.2f}</td><td>{c["settle"]:,.0f}</td></tr>' for c in reversed(done[-60:]))
+    return (head + '<div class="scroll"><table><tr><th>Sold</th><th>Expiry</th><th>Premium (USD, after fees)</th>'
+            '<th>Paid at expiry</th><th>Hedge P/L</th><th>BTC delivery</th></tr>' + body + "</table></div>")
+
+
 def _cluc_log(trades: dict | None) -> str:
     rows = cluc.trade_rows(trades)
     if not rows:
@@ -189,7 +204,7 @@ def page(summary: dict, pots: dict, btc_live: str = "", cluc_log: str = "") -> s
                          f'<p class="small">Total return since the {e(rows[0]["date"]) if rows else "next"} close: <b>{pct(live, digits=2)}</b> in USD{since} '
                          f'(the Markets page shows it in CAD)</p>'
                          f'<p class="small">{e(s["position"])}</p>{btc_live if k == crypto.KEY else ""}{cluc_log if k == cluc.KEY else ""}'
-                         f'{_straddle_log(rows) if k in straddle.KEYS else ""}{_replay_block(k, rp)}</section>')
+                         f'{_straddle_log(rows) if k in straddle.KEYS else ""}{_callwing_log(rows) if k in callwing.KEYS else ""}{_replay_block(k, rp)}</section>')
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Strategy pots</title><style>{CSS}</style></head><body>
 <main class="wrap"><h1>Strategy pots</h1><p class="muted">{len(summary["strategies"])} rules, each traded every day on paper with its own
