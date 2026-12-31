@@ -432,3 +432,31 @@ hedging, and the forward-vol signal adds nothing (corr 0.08) to pay for it. Not 
 Fixed on the way: `fetch_options.delivery()` stepped its offset by 1,000 while Deribit returns 300 rows a page, so
 `delivery.csv` held only every third block of settlement prices (the code then fell back to the Binance close, a small
 difference for rounds 3-7). Round 8's results are unchanged (its expiries were all in the first block).
+
+# Round 10 (Dec 31): jumps in the pricing (Merton 1976)
+
+`python jumps.py DATA_DIR CHAINS_DIR SV_DIR OUT_DIR`. Black-Scholes has no jumps (Natenberg ch.23). Merton adds
+Poisson jumps: rate λ per year, log size ~ N(μJ, σJ²); the option price is a Poisson-weighted sum of Black-76 prices.
+Fitted by maximum likelihood on daily BTC returns over the 3 years before each test year. Left free, the fit puts
+~250 tiny jumps a year in (a fat-tail mixture, not crashes), so λ is capped at one jump per 20 days; it sits at the cap
+(18/yr) every year, with σJ 5-10% per jump and μJ near 0 (jumps both ways, no crash bias in the daily data).
+Diffusion vol at each entry = rough-vol forecast minus the jump variance.
+
+Three fixes to the round-7 call wing (daily entries, rebuilt chains 2021-04..2026-09, 2,009 entries; and the 37 expired
+real daily entries), strike units per entry:
+
+| variant | rebuilt mean | t (30d blocks) | worst 30d block | real Nov-Dec (traded) |
+|---|---|---|---|---|
+| base: sell when IV² > forecast | +0.122 | 5.7 | -0.26 | -0.080 (15) |
+| jump gate: sell when bid > Merton value | **+0.145** | **6.0** | -0.30 | **-0.017 (8)** |
+| call spread: buy back calls above ~1.6 F | +0.021 | 1.1 | -0.53 | -0.107 (15) |
+| Merton hedge deltas | +0.117 | 5.3 | -0.40 | -0.075 (15) |
+| all three | +0.030 | 1.5 | -0.61 | -0.021 (8) |
+
+- Jump gate vs base: +0.023 per entry, t 2.1 on 67 blocks (p ~0.04, not Holm-proof over 4 variants). The gates agree
+  88% of days; the 189 days only the jump gate sells average +0.28, the 51 days only the base gate sells +0.13.
+  Random gates of the same size never reach its t. Better in 2023-25, same elsewhere. On the real chains it sold 8 times
+  instead of 15 and cut the loss from -0.08 to -0.02 per entry, mostly by skipping mid-November.
+- Call-spread cap: the tail calls cost more (bought at the ask) than the rare rallies through 1.6 F they insure; it
+  removes most of the edge and does not help in the crash (the loss is the hedge, not the calls).
+- Merton deltas: no better than Black-Scholes deltas; slightly worse tails.
