@@ -1,0 +1,188 @@
+{
+ "data": {
+  "snapshots": 59,
+  "first": "2026-10-30",
+  "last": "2026-12-28",
+  "last_snapshot_time": "2026-12-28 06:00:00",
+  "hourly_data_end": "2026-12-28 23:00:00",
+  "dvol_proxy": {
+   "ratio_dvol_over_atm30": 1.060862084315079,
+   "ratio_iqr": [
+    1.0440907254163307,
+    1.0956772150516971
+   ],
+   "n_months": 67,
+   "check_on_2026_10_30": {
+    "proxy": 41.39403837775807,
+    "dvol": 41.99
+   }
+  },
+  "entries": 55,
+  "expired": 37,
+  "open": 18,
+  "gate_on_days": 33,
+  "gate_on_days_rebuilt": 29,
+  "gate_agree": 0.8545454545454545,
+  "max_abs_check_vs_book_pnl": 0.0
+ },
+ "btc": {
+  "spot_first": 77363.01,
+  "spot_last": 49024.35
+ },
+ "expired_only": {
+  "real_gated": {
+   "entries": 37,
+   "sold": 15,
+   "mean_per_entry": -0.07983294068317463,
+   "mean_when_sold": -0.1969212536851641,
+   "hit_rate_when_sold": 0.2,
+   "worst": -0.646071742263768,
+   "best": 0.4661532440534728,
+   "naive_t_ignoring_overlap": -2.2512802829288883
+  },
+  "real_always": {
+   "entries": 37,
+   "sold": 37,
+   "mean_per_entry": -0.28708663651025246,
+   "mean_when_sold": -0.28708663651025246,
+   "hit_rate_when_sold": 0.08108108108108109,
+   "worst": -0.6995326669462419,
+   "best": 0.4661532440534728,
+   "naive_t_ignoring_overlap": -7.354933779158326
+  },
+  "rebuilt_gated": {
+   "entries": 37,
+   "sold": 11,
+   "mean_per_entry": -0.06216914474450328,
+   "mean_when_sold": -0.20911439595878376,
+   "hit_rate_when_sold": 0.18181818181818182,
+   "worst": -0.5251049841510329,
+   "best": 0.5817832919907122,
+   "naive_t_ignoring_overlap": -1.7964109734056386
+  },
+  "rebuilt_always": {
+   "entries": 37,
+   "sold": 37,
+   "mean_per_entry": -0.41806159313262925,
+   "mean_when_sold": -0.41806159313262925,
+   "hit_rate_when_sold": 0.05405405405405406,
+   "worst": -0.9868209928325242,
+   "best": 0.5817832919907122,
+   "naive_t_ignoring_overlap": -8.312493129027699
+  },
+  "corr_real_vs_rebuilt": 0.7555356121142504,
+  "pieces_real_gated": {
+   "prem": 0.9089,
+   "options": 0.7955,
+   "hedge": -0.9507,
+   "costs": -0.0417,
+   "pnl": -0.1969
+  }
+ },
+ "all_marked_at_ask": {
+  "real_gated": {
+   "entries": 55,
+   "sold": 33,
+   "mean_per_entry": -0.056060380274340196,
+   "mean_when_sold": -0.09343396712390034,
+   "hit_rate_when_sold": 0.30303030303030304,
+   "worst": -0.646071742263768,
+   "best": 0.4661532440534728,
+   "naive_t_ignoring_overlap": -2.210233728384075
+  },
+  "real_always": {
+   "entries": 55,
+   "sold": 55,
+   "mean_per_entry": -0.19548559383073802,
+   "mean_when_sold": -0.19548559383073802,
+   "hit_rate_when_sold": 0.18181818181818182,
+   "worst": -0.6995326669462419,
+   "best": 0.4661532440534728,
+   "naive_t_ignoring_overlap": -6.002698352564477
+  },
+  "rebuilt_gated": {
+   "entries": 55,
+   "sold": 29,
+   "mean_per_entry": -0.0363845282298063,
+   "mean_when_sold": -0.06900513974618436,
+   "hit_rate_when_sold": 0.3793103448275862,
+   "worst": -0.5251049841510329,
+   "best": 0.5817832919907122,
+   "naive_t_ignoring_overlap": -1.413084480973288
+  },
+  "rebuilt_always": {
+   "entries": 55,
+   "sold": 55,
+   "mean_per_entry": -0.275803084418182,
+   "mean_when_sold": -0.275803084418182,
+   "hit_rate_when_sold": 0.2,
+   "worst": -0.9868209928325242,
+   "best": 0.5817832919907122,
+   "naive_t_ignoring_overlap": -6.159013120158336
+  },
+  "corr_real_vs_rebuilt": 0.8092684261561566,
+  "pieces_real_gated": {
+   "prem": 0.9556,
+   "options": 0.3588,
+   "hedge": -0.4078,
+   "costs": -0.0445,
+   "pnl": -0.0934
+  }
+ },
+ "all_marked_at_mid": {
+  "real_gated": {
+   "entries": 55,
+   "sold": 33,
+   "mean_per_entry": -0.050068199861335566,
+   "mean_when_sold": -0.08344699976889265,
+   "hit_rate_when_sold": 0.3333333333333333,
+   "worst": -0.646071742263768,
+   "best": 0.4661532440534728,
+   "naive_t_ignoring_overlap": -1.9543762720416653
+  },
+  "real_always": {
+   "entries": 55,
+   "sold": 55,
+   "mean_per_entry": -0.18949341341773343,
+   "mean_when_sold": -0.18949341341773343,
+   "hit_rate_when_sold": 0.2,
+   "worst": -0.6995326669462419,
+   "best": 0.4661532440534728,
+   "naive_t_ignoring_overlap": -5.70183937157061
+  },
+  "rebuilt_gated": {
+   "entries": 55,
+   "sold": 29,
+   "mean_per_entry": -0.023282138913953372,
+   "mean_when_sold": -0.04415578069887707,
+   "hit_rate_when_sold": 0.4482758620689655,
+   "worst": -0.5251049841510329,
+   "best": 0.6046145952082526,
+   "naive_t_ignoring_overlap": -0.8670861391275312
+  },
+  "rebuilt_always": {
+   "entries": 55,
+   "sold": 55,
+   "mean_per_entry": -0.2626936528005424,
+   "mean_when_sold": -0.2626936528005424,
+   "hit_rate_when_sold": 0.23636363636363636,
+   "worst": -0.9868209928325242,
+   "best": 0.6046145952082526,
+   "naive_t_ignoring_overlap": -5.627082685945364
+  }
+ },
+ "capital_ladder_return": {
+  "real_gated_ask": -0.005089864814831328,
+  "real_always_ask": -0.016385155967870487,
+  "real_gated_mid": -0.004273469563965167,
+  "real_always_mid": -0.015568760717004328,
+  "rebuilt_gated_ask": -0.0023781589451990297,
+  "rebuilt_always_ask": -0.022173050849943452
+ },
+ "backtest_reference_round7": {
+  "rebuilt_2021_26_mean_per_entry_gated": 0.122,
+  "always": 0.171,
+  "2026_jan_sep_gated": 0.032,
+  "2026_jan_sep_always": -0.036
+ }
+}

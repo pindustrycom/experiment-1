@@ -353,3 +353,129 @@ always, -3.1 gated), 3-day realized-vol breach (-3.0 / -3.2), 2x loss stop (-2.3
 daily quotes, and it runs about 1 point a month optimistic. The edge has shrunk to near zero in 2026. A paper pot
 is now reasonable. The real-quote rerun (`daily_entries.py` with the `deribit-chains` release) is still the final check
 once about 3 months exist.
+
+# Round 8 (Dec 29): first look on the real daily chains
+
+`real_daily.py` reruns the gated short call wing (OTM calls 1.0-1.6 F, sold at the real bid, band-0.1 hourly hedge,
+Deribit fees, sell only when ATM IV^2 > the rough-vol 30-day forecast) on the 59 daily Deribit snapshots collected
+from 2026-10-30 to 2026-12-28 (55 usable entries), and compares it with round 7's rebuilt-chain version on the same
+days and with selling every day. Results: `results/real_daily.json`, per-entry table `results/real_daily_trades.csv`.
+
+    python real_daily.py DATA_DIR CHAINS_DIR SV_DIR OUT_DIR
+
+Notes on the inputs: the collector's snapshots drifted from 00:10 to 01:00-21:30 UTC (GitHub cron lag), so each entry
+starts at its snapshot's hour. Deribit has switched off its public DVOL history endpoint, so for the rebuilt version
+DVOL after Oct 30 is a proxy (30-day ATM IV from each snapshot x 1.06, the median DVOL/ATM ratio on 67 first-of-month
+chains; on Oct 30 proxy 41.4 vs DVOL 42.0). The rough-vol gate is the 2026 walk-forward fold (fitted on data before
+2026), extended to Dec 28. 37 entries have expired (settled at Deribit's delivery price); 18 are still open and are
+marked at the Dec 28 snapshot (bought back at ask, also at mid).
+
+| P&L per entry, strike units | real, gated | real, always | rebuilt, gated | rebuilt, always |
+|---|---|---|---|---|
+| 37 expired, mean over all entries | -0.080 (15 sold) | -0.287 | -0.062 (11 sold) | -0.418 |
+| 37 expired, mean when sold | -0.197, 3/15 won | -0.287, 3/37 won | -0.209 | -0.418 |
+| all 55 (open marked at ask) | -0.056 (33 sold) | -0.195 | -0.036 (29 sold) | -0.276 |
+| capital, ladder (1/30 per entry) | -0.5% | -1.6% | -0.2% | -2.2% |
+
+Round 7 backtest for comparison: +0.122 per entry gated, +0.171 always (2021-26). Only about 3% of 55-entry windows
+in that backtest were as bad as the live gated result (worst -0.108).
+
+Why: BTC fell from ~77k to ~46k (Nov 1 to Dec 6). The calls expired nearly worthless (+0.8 strike units from the
+options leg), but the hedge is long BTC and lost more (-0.95 to -1.3): realized vol over the expired trades was 69-77%
+against 39-59% implied. The gate did its job (it stayed off through the quiet-IV first half of November and cut the
+loss per entry from -0.29 to -0.08) but it was not enough. Entries since Dec 10 (IV 59-73%) are roughly flat so far.
+The rebuilt version tracks the real one (corr 0.76 expired, 0.81 all) and gives the same verdict; the gates agree on
+85% of days.
+
+The sample is two months, about two independent 30-day blocks, and one regime (a crash), so this says little about
+the long-run edge either way. The full real-quote test stays due ~2027-02-01, when the December entries have expired.
+
+# Round 9 (Dec 29): two Natenberg ideas we had not tested
+
+`natenberg.py` (results `results/natenberg.json`, `natenberg_calendars.csv`, `natenberg_real_daily.csv`; the 2021-26
+rebuilt daily table is not committed, 2,009 rows, rerun to get it). Joaquin uploaded a chapter summary of Natenberg's
+*Option Volatility & Pricing* and asked to test the ideas we had skipped.
+
+    python natenberg.py DATA_DIR CHAINS_DIR SV_DIR OUT_DIR
+
+**1. The buy side (ch.11, ch.20): buy vol when implied is below our forecast.** Same gate as rounds 4-8, reversed:
+buy at the ask, band-hedge, hold 30 days. Strike units per entry (30-day-block t):
+
+| rule | rebuilt daily 2021-04 to 2026-09 (2,009 entries) | real chains, 37 expired |
+|---|---|---|
+| sell call wing when IV^2 > forecast (round 7) | +0.122 (t 5.7) | -0.080 (3 of 15 won) |
+| buy call wing when IV^2 < forecast | **-0.170 (t -5.8)** | +0.122 (19 of 22 won) |
+| buy ATM straddle when IV^2 < forecast | **-0.131 (t -4.1)** | +0.206 (22 of 22 won) |
+| buy ATM straddle every day | -0.301 (t -8.0) | +0.325 |
+| sell when on + buy when off (wing / straddle) | -0.048 / -0.033 (t -1.2 / -0.8) | +0.042 / +0.033 |
+
+Buying vol loses in every year but 2021 and 2024 (straddle). The gate does pick the cheaper days to buy (realized
+vol beat implied on 41% of gate-off days vs 25% of gate-on days), but implied still beats realized most of the time,
+and the spread is paid twice. The real-chain wins are one episode: the gate was off through the calm first half of
+November, just before BTC fell 40%. Don't read it as an edge.
+
+**2. Calendar spreads from forward vol (ch.11, ch.20).** Long one ~90-day ATM straddle, short a vega-neutral amount
+(~1.8x) of ~28-day straddles, delta-hedged; near leg settled at delivery, far leg sold at the next snapshot's bid. The
+rule goes long the calendar when forward vol (between the two expiries) minus near IV is below its expanding median,
+short when above. % of spot per far straddle:
+
+| | 59 monthly real chains 2021-26 | 39 real daily entries Oct-Dec 2026 |
+|---|---|---|
+| long calendar always | -2.17 (t -3.0), 25% won | -1.89 (t -3.1) |
+| short calendar always | -2.06 (t -2.7) | -0.37 (t -0.6) |
+| forward-vol rule | **-3.03 (t -3.8)**, 24% won | -0.26 (t -0.4) |
+| rank corr, slope vs long-calendar P&L | +0.08 | -0.43 |
+
+Both directions lose about 2% of spot per round trip: that is the cost of crossing four option spreads, fees and
+hedging, and the forward-vol signal adds nothing (corr 0.08) to pay for it. Not adopted.
+
+Fixed on the way: `fetch_options.delivery()` stepped its offset by 1,000 while Deribit returns 300 rows a page, so
+`delivery.csv` held only every third block of settlement prices (the code then fell back to the Binance close, a small
+difference for rounds 3-7). Round 8's results are unchanged (its expiries were all in the first block).
+
+# Round 10 (Dec 31): jumps in the pricing (Merton 1976)
+
+`python jumps.py DATA_DIR CHAINS_DIR SV_DIR OUT_DIR`. Black-Scholes has no jumps (Natenberg ch.23). Merton adds
+Poisson jumps: rate λ per year, log size ~ N(μJ, σJ²); the option price is a Poisson-weighted sum of Black-76 prices.
+Fitted by maximum likelihood on daily BTC returns over the 3 years before each test year. Left free, the fit puts
+~250 tiny jumps a year in (a fat-tail mixture, not crashes), so λ is capped at one jump per 20 days; it sits at the cap
+(18/yr) every year, with σJ 5-10% per jump and μJ near 0 (jumps both ways, no crash bias in the daily data).
+Diffusion vol at each entry = rough-vol forecast minus the jump variance.
+
+Three fixes to the round-7 call wing (daily entries, rebuilt chains 2021-04..2026-09, 2,009 entries; and the 37 expired
+real daily entries), strike units per entry:
+
+| variant | rebuilt mean | t (30d blocks) | worst 30d block | real Nov-Dec (traded) |
+|---|---|---|---|---|
+| base: sell when IV² > forecast | +0.122 | 5.7 | -0.26 | -0.080 (15) |
+| jump gate: sell when bid > Merton value | **+0.145** | **6.0** | -0.30 | **-0.017 (8)** |
+| call spread: buy back calls above ~1.6 F | +0.021 | 1.1 | -0.53 | -0.107 (15) |
+| Merton hedge deltas | +0.117 | 5.3 | -0.40 | -0.075 (15) |
+| all three | +0.030 | 1.5 | -0.61 | -0.021 (8) |
+
+- Jump gate vs base: +0.023 per entry, t 2.1 on 67 blocks (p ~0.04, not Holm-proof over 4 variants). The gates agree
+  88% of days; the 189 days only the jump gate sells average +0.28, the 51 days only the base gate sells +0.13.
+  Random gates of the same size never reach its t. Better in 2023-25, same elsewhere. On the real chains it sold 8 times
+  instead of 15 and cut the loss from -0.08 to -0.02 per entry, mostly by skipping mid-November.
+- Call-spread cap: the tail calls cost more (bought at the ask) than the rare rallies through 1.6 F they insure; it
+  removes most of the edge and does not help in the crash (the loss is the hedge, not the calls).
+- Merton deltas: no better than Black-Scholes deltas; slightly worse tails.
+
+# Round 11 (Dec 31): the jump gate on Deribit's free trade history
+
+`python trade_history.py DATA_DIR CHAINS_DIR SV_DIR TRADES_DIR OUT_DIR`. history.deribit.com keeps every BTC option
+trade only from 2024-11-21 (older requests return nothing): 9.6M trades, ~7k a day. Each day at 08:00 UTC, the
+expiry nearest 30 days, a quadratic smile fitted to the past 24 h of OTM trade IVs, the expiry's traded strikes
+1.0-1.6 F, bid/ask from round 7's spread calibration, settled at Deribit's delivery price. 716 entries,
+2024-11-21 to 2026-12-07. Check vs the real daily chains (38 common days): ATM IV corr 0.99 (trades 1.4 pts higher),
+wing premium corr 0.77, median ratio 1.02.
+
+| rule | per entry | t (30d blocks, 24) | traded | won | worst |
+|---|---|---|---|---|---|
+| always sell | +0.019 | 0.3 | 716 | 55% | -2.79 |
+| base gate (IV² > rough forecast) | +0.046 | 1.6 | 327 | 64% | -1.01 |
+| jump gate (bid > Merton value) | **+0.060** | **2.2** | 319 | 69% | -1.01 |
+
+Jump minus base: t 2.3. Random gates of the same size never reach either t (0/2000). Most of the gain is what
+the gates skip: 2026 Q3 (always -0.36 per entry, gates on 3-6% of days) and Q4 (-0.25, on 19-27%). Per half-year the
+jump gate is never worse than the base gate. Premium is thinner than 2021-24 (round 7 +0.12 on the rebuilt book).
